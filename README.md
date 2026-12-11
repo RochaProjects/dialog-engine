@@ -1,38 +1,65 @@
-# Dialog Engine
+# Dialog Engine — AuraEssentials Extension
 
 Minecraft's dialog screens (the real menus the client draws since 1.21.6:
 text, items, text boxes, dropdowns, switches, sliders and buttons), written
-in YAML and driven from Java. One plugin that every other plugin can build its
-menus on.
+in YAML and driven from Java. This fork packages the runtime and Aura menus as
+one `AuraExtension`, loaded and updated by AuraEssentials.
 
-- **Server owners** write dialogs in `plugins/DialogEngine/dialogs/` and give
-  them commands, permissions, conditions, lists and actions. No code.
-- **Developers** ship dialogs with their plugin, add their own actions,
-  placeholders and lists, and hear every press of a YAML dialog's buttons as an
-  event.
+- **Server owners** manage dialogs in
+  `plugins/AuraEssentials/Extencoes/data/dialogengine/`.
+- The AuraEssentials extension dependency remains enabled by default. This JAR
+  is not a standalone Bukkit plugin and must not be installed separately in
+  `plugins/`.
 
-Runs on **Spigot, Paper or Folia 1.21.7 or newer**, one jar for all three,
-with players on a 1.21.6+ client.
+Requires Paper 1.21.10 or newer, with players
+on a 1.21.6+ client.
 [PlaceholderAPI](https://www.spigotmc.org/resources/6245/) is optional.
 
 ## Installing
 
-Download the jar from
-[SpigotMC](https://www.spigotmc.org/resources/139513/), drop it in
-`plugins/` and restart. The first start writes `config.yml`, the sample
-dialogs and `AI-GUIDE.md` into `plugins/DialogEngine/`.
+Keep `extensionDependencies.dialogengine.enabled: true` in the AuraEssentials
+configuration. AuraEssentials manages extension updates. After the consolidated
+JAR has been published, set
+`extensionDownloads.dialogengine.url` and its SHA-256 to that artifact;
+AuraEssentials installs it under `plugins/AuraEssentials/Extencoes/`. Restart
+the server to load it. The first start writes its config and sample dialogs; `AI-GUIDE.md` is refreshed
+from the bundled version on each startup. Do not point the downloader at an
+unpublished artifact.
 
-Two things talk to the internet, and both can be turned off in `config.yml`:
-`update-check` asks SpigotMC for the latest version, and `telemetry` sends an
-anonymous count (a random id, the number of players online and the names of
-plugins that depend on Dialog Engine) every 30 minutes. Drawn dialogs are the
-third: `/de edit`, and a drawn dialog whose `dialog.yml` was edited by hand,
-send that one dialog to the editor at `edit.url` to be drawn. Plain YAML
-dialogs never leave the server.
+The old standalone `plugins/DialogEngine/` data is copied into the extension
+data folder when destination files are absent; the old files are not deleted.
+Remove the separate Dialog Engine Bukkit plugin after migrating, so it does not
+run a second runtime or send duplicate packs. Drawn dialogs sent to the editor
+with `/de edit` use `edit.url`; plain YAML dialogs stay on the server.
+The former Aura extension setting `worlds.playerCountMax` is still read if the
+new `aura.worlds.playerCountMax` key is absent.
+
+### AuraEssentials entry points
+
+| Entry point | Behavior |
+|---|---|
+| `/menu` | Uses the AuraClient route when available; otherwise opens the Dialog Engine menu. |
+| `/gui mundos` | Uses the Java client menu, Bedrock Java Dialog, or Dialog Engine world selector as appropriate. |
+| NPC action `gui mundos` | Uses the same world-selector routing as `/gui mundos`. |
+| `/menuadmin` | Opens the configured admin UI (local Bedrock forms or Dialog Engine) for authorized staff. |
+| `/dialogmundos`, `/dialogadmin` | Direct extension commands for the world selector and admin screen. |
+
+### Migration and rollback
+
+Before upgrading, keep a backup of the old extension JAR and both data folders.
+The consolidated extension copies missing `dialogs/`, `drawn/` and `item-packs/`
+files from `plugins/DialogEngine/` without deleting or overwriting the originals.
+It preserves server-edited drawings when updating its bundled namespace.
+
+To roll back, disable `extensionDependencies.dialogengine`, restore the
+previous extension JAR, and restart. If returning to the standalone Bukkit
+plugin, install that plugin and ensure the consolidated extension is disabled;
+never run both runtimes together. The original data remains available for
+recovery.
 
 ## Commands
 
-| Command | | Permission |
+| Command | Description | Permission |
 |---|---|---|
 | `/de list` | Every dialog, by namespace, with its command | `dialogengine.list` |
 | `/de open <id> [player] [key=value ...]` | Open one, with values | `dialogengine.open` |
@@ -58,7 +85,6 @@ Every node is op-only by default.
 | `dialogengine.reload` | `/de reload` |
 | `dialogengine.pack.notify` | Being told the address players download the drawn dialogs' pack from, when it fails to load for you |
 | `dialogengine.samples` | Opening the sample dialogs |
-| `dialogengine.update` | Being told on joining that a newer Dialog Engine is out |
 | `dialogengine.admin` | All of the above, in one node |
 
 A dialog's own `permission:` (who may open it with its command) and a
@@ -67,15 +93,15 @@ them.
 
 ## Samples
 
-On the first start the plugin writes ten sample dialogs into
-`plugins/DialogEngine/dialogs/samples/`, one file each: a welcome notice,
+On the first start the extension writes ten sample dialogs into
+`plugins/AuraEssentials/Extencoes/data/dialogengine/dialogs/samples/`, one file each: a welcome notice,
 server rules, a shop, kits, warps, a player list, a profile, a report form and
 a settings page, plus a menu of them all. Open the menu with
 `/dialog-samples`. Only ops (`dialogengine.samples`) can open them. Set
 `samples: false` in config.yml and they are never written.
 
 Two more are **drawn** dialogs, shown with a resource pack, in
-`plugins/DialogEngine/drawn/samples/`: a punishment panel
+`plugins/AuraEssentials/Extencoes/data/dialogengine/drawn/samples/`: a punishment panel
 (`/sample-punish <player>`) and a six-page Social settings menu
 (`/sample-social`). `/de edit samples:punish` opens one in the editor. Their
 pack is sent when a player opens one, never on join, so the samples alone never
@@ -90,7 +116,7 @@ its file, not in the browser. `edit.url` in config.yml says where the editor is,
 be https (plain http only for one on the same machine).
 
 
-With an AI: hand it `plugins/DialogEngine/AI-GUIDE.md`, which the plugin
+With an AI: hand it `plugins/AuraEssentials/Extencoes/data/dialogengine/AI-GUIDE.md`, which the extension
 writes on every start. It is this section plus the rules that catch the usual
 mistakes.
 
@@ -347,9 +373,14 @@ warps:
 as written, with `{placeholders}` filled. Its buttons do whatever the JSON
 says.
 
-## For developers
+## Fork developer internals
 
-`depend: [DialogEngine]` (or `softdepend`), and compile against the jar.
+The public API remains in the fork's source for the integrated extension. This
+artifact is loaded in AuraEssentials' extension class loader, not registered as
+a Bukkit plugin; external plugins must not add `depend: [DialogEngine]` or call
+`DialogEngine.api()` from their own class loader. Extend the fork's Aura
+integration when adding actions or dialogs. The API examples below describe
+code running inside this fork, not a separate plugin dependency.
 
 ```java
 DialogEngineAPI dialogs = DialogEngine.api();
@@ -408,7 +439,7 @@ resources, list every file in `drawn/<namespace>/files.txt`, and call
 dialogs.installDrawn(this, "myplugin");   // then open "myplugin:<name>" as usual
 ```
 
-They are copied into `plugins/DialogEngine/drawn/myplugin/` the first time
+They are copied into `plugins/AuraEssentials/Extencoes/data/dialogengine/drawn/myplugin/` the first time
 each version of your plugin runs. One the server owner has changed since (with
 `/de edit` or by hand) is kept as they made it. Their resource pack is sent
 when a player first opens one, never on join.
@@ -509,15 +540,16 @@ wait in Studio is answered the same way.
 JDK 21.
 
 ```bash
-git clone https://github.com/resourcepack-ai/dialog-engine
+git clone https://github.com/RochaProjects/dialog-engine
 cd dialog-engine
 ./gradlew build
 ```
 
-The plugin is `build/libs/dialog-engine-<version>.jar`. Dependencies come from
-Maven Central, SpigotMC's repository and
+The Aura extension is `build/libs/aura-dialog-engine-1.0.0.jar`. Build the
+AuraEssentials JAR first, or set `-PauraEssentialsJar=/path/to/auraessentials.jar`.
+Dependencies come from Maven Central, PaperMC's repository and
 [repo.resourcepack.ai](https://repo.resourcepack.ai): `ai.resourcepack:common`,
-a small shared library for the update check and usage count, and
+a shared runtime library, and
 `ai.resourcepack:dialog-runtime`, the code that runs drawn dialogs, which RP
 Engine shades too.
 
@@ -527,4 +559,6 @@ Questions, bugs and ideas: [the ResourcePack AI Discord](https://resourcepack.ai
 
 ## Licence
 
-[GPL-3.0](LICENSE).
+[GPL-3.0](LICENSE), inherited from the upstream Dialog Engine. A distributed
+modified JAR must retain this license and provide its corresponding source.
+Confirm the rights to the bundled AuraEssentials integration before publishing.

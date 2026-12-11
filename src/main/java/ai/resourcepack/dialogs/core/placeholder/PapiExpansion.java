@@ -35,15 +35,23 @@ public final class PapiExpansion extends PlaceholderExpansion {
 
     private final Plugin plugin;
     private final Engine engine;
+    private final String version;
 
-    private PapiExpansion(Plugin plugin, Engine engine) {
+    private PapiExpansion(Plugin plugin, Engine engine, String version) {
         this.plugin = plugin;
         this.engine = engine;
+        this.version = version;
     }
 
     /** Registers the expansion. Call only when PlaceholderAPI is enabled. */
     public static boolean register(Plugin plugin, Engine engine) {
-        return new PapiExpansion(plugin, engine).register();
+        return registerExpansion(plugin, engine, plugin.getDescription().getVersion()) != null;
+    }
+
+    /** Registers and returns the instance so an Aura extension can unregister it without disabling AuraEssentials. */
+    public static PapiExpansion registerExpansion(Plugin plugin, Engine engine, String version) {
+        PapiExpansion expansion = new PapiExpansion(plugin, engine, version);
+        return expansion.register() ? expansion : null;
     }
 
     @Override
@@ -58,7 +66,7 @@ public final class PapiExpansion extends PlaceholderExpansion {
 
     @Override
     public String getVersion() {
-        return plugin.getDescription().getVersion();
+        return version;
     }
 
     @Override

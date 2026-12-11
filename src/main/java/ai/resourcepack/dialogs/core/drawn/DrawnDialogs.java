@@ -356,7 +356,7 @@ public final class DrawnDialogs {
     }
 
     public File folder() {
-        return new File(engine.plugin().getDataFolder(), "drawn");
+        return new File(engine.dataFolder(), "drawn");
     }
 
     // ------------------------------------------------------------------ loading
@@ -1239,7 +1239,7 @@ public final class DrawnDialogs {
 
     /** The game's own button click, which a click on the picture does not make by itself. */
     private void clickSound(Player player) {
-        String sound = engine.plugin().getConfig().getString("click-sound", "ui.button.click");
+        String sound = engine.config().getString("click-sound", "ui.button.click");
         if (sound == null || sound.isBlank()) return;
         try {
             Platform.sound(player, sound.toLowerCase(Locale.ROOT), 0.25f, 1f);

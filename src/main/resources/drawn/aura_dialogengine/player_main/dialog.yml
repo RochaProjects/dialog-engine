@@ -1,0 +1,349 @@
+{
+  "title": "Player Menu",
+  "hideTitle": true,
+  "externalTitle": "{player_title}",
+  "hideFooter": true,
+  "style": "dialog",
+  "after": "none",
+  "document": {
+    "column": [
+      {
+        "row": [
+          {
+            "icon": "ui:users",
+            "size": 16
+          },
+          {
+            "text": "{player_title}",
+            "style": "heading",
+            "align": "left",
+            "scale": 1,
+            "w": "grow"
+          },
+          {
+            "iconButton": "ui:close",
+            "tooltip": "Fechar",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] close"
+            }
+          }
+        ],
+        "w": "grow",
+        "h": 18,
+        "gap": 5,
+        "pad": 0,
+        "align": "start",
+        "cross": "center",
+        "name": "Menu title"
+      },
+      {
+        "row": [
+          {
+            "icon": "head:steve",
+            "size": 24
+          },
+          {
+            "text": "{player_welcome}",
+            "style": "heading",
+            "align": "left",
+            "scale": 1,
+            "w": "grow"
+          },
+          {
+            "space": "grow"
+          },
+          {
+            "text": "{player_rank}",
+            "style": "accent",
+            "align": "right",
+            "scale": 1,
+            "w": "fit"
+          }
+        ],
+        "w": "grow",
+        "h": 28,
+        "gap": 6,
+        "pad": 0,
+        "align": "start",
+        "cross": "center",
+        "name": "Player identity"
+      },
+      {
+        "divider": true
+      },
+      {
+        "grid": [
+          {
+            "column": [
+              {
+                "icon": "img:d5mxn4o9a",
+                "size": 32
+              },
+              {
+                "text": "{player_1_name}",
+                "style": "heading",
+                "align": "center",
+                "scale": 1,
+                "w": "grow"
+              },
+              {
+                "button": "{player_1_button}",
+                "look": "light",
+                "w": "grow",
+                "icon": "ui:arrow-right",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:player] {player_1_action}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 5,
+            "pad": 8,
+            "align": "center",
+            "cross": "center",
+            "surface": "well"
+          },
+          {
+            "column": [
+              {
+                "icon": "img:dti7zkvc4",
+                "size": 32
+              },
+              {
+                "text": "{player_2_name}",
+                "style": "heading",
+                "align": "center",
+                "scale": 1,
+                "w": "grow"
+              },
+              {
+                "button": "{player_2_button}",
+                "look": "light",
+                "w": "grow",
+                "icon": "ui:arrow-right",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:player] {player_2_action}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 5,
+            "pad": 8,
+            "align": "center",
+            "cross": "center",
+            "surface": "well"
+          },
+          {
+            "column": [
+              {
+                "icon": "img:dbxjy236s",
+                "size": 32
+              },
+              {
+                "text": "{player_3_name}",
+                "style": "heading",
+                "align": "center",
+                "scale": 1,
+                "w": "grow"
+              },
+              {
+                "button": "{player_3_button}",
+                "look": "light",
+                "w": "grow",
+                "icon": "ui:arrow-right",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:player] {player_3_action}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 5,
+            "pad": 8,
+            "align": "center",
+            "cross": "center",
+            "surface": "well"
+          },
+          {
+            "column": [
+              {
+                "icon": "img:dom2pst4e",
+                "size": 32
+              },
+              {
+                "text": "{player_4_name}",
+                "style": "heading",
+                "align": "center",
+                "scale": 1,
+                "w": "grow"
+              },
+              {
+                "button": "{player_4_button}",
+                "look": "light",
+                "w": "grow",
+                "icon": "ui:arrow-right",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:player] {player_4_action}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 5,
+            "pad": 8,
+            "align": "center",
+            "cross": "center",
+            "surface": "well"
+          },
+          {
+            "column": [
+              {
+                "icon": "img:dwkwyz2y8",
+                "size": 32
+              },
+              {
+                "text": "{player_5_name}",
+                "style": "heading",
+                "align": "center",
+                "scale": 1,
+                "w": "grow"
+              },
+              {
+                "button": "{player_5_button}",
+                "look": "light",
+                "w": "grow",
+                "icon": "ui:arrow-right",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:player] {player_5_action}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 5,
+            "pad": 8,
+            "align": "center",
+            "cross": "center",
+            "surface": "well"
+          },
+          {
+            "column": [
+              {
+                "icon": "img:dlnry9v3x",
+                "size": 32
+              },
+              {
+                "text": "{player_6_name}",
+                "style": "heading",
+                "align": "center",
+                "scale": 1,
+                "w": "grow"
+              },
+              {
+                "button": "{player_6_button}",
+                "look": "light",
+                "w": "grow",
+                "icon": "ui:arrow-right",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:player] {player_6_action}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 5,
+            "pad": 8,
+            "align": "center",
+            "cross": "center",
+            "surface": "well"
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 6,
+        "pad": 0,
+        "align": "center",
+        "cross": "center",
+        "columns": 3
+      },
+      {
+        "divider": true
+      },
+      {
+        "row": [
+          {
+            "space": "grow"
+          },
+          {
+            "button": "{player_credit_store}",
+            "look": "light",
+            "w": 180,
+            "onClick": {
+              "action": "open_url",
+              "value": "https://rochaproject.qzz.io/server/reliquiasdosherois#store"
+            }
+          },
+          {
+            "space": "grow"
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 4,
+        "pad": 0,
+        "align": "center",
+        "cross": "center"
+      }
+    ],
+    "w": "grow",
+    "h": "fit",
+    "gap": 7,
+    "pad": 6,
+    "align": "start",
+    "cross": "start",
+    "surface": "sheet",
+    "theme": "slate",
+    "name": "{player_title}"
+  },
+  "studioImages": [
+    {
+      "id": "d5mxn4o9a",
+      "name": "shop",
+      "png": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAKlBMVEW4b1CeKDXkO0Tot5YeHh////90PznAy9w+iUg/KDLChWn+rjQAleljx03dOHRRAAAAkklEQVQ4y+3UUQ3EIAzG8VrAQi1gYRbOwmcBC1jAQi1gAQvzcoXblpBBdyT3eP9laZffA8seRtskmoMLmtO6aQG/NNa6+YcRrH/ddRAJQcS5flrgRfzt9iYMswFUwzE/uw2EGnmks2eoewNeBE47OCs/gx5dITP2glTyN9Bel67rxxCHWYCIs9j29mzCMAtW/z5vGe9iJCDIETYAAAAASUVORK5CYII="
+    },
+    {
+      "id": "dti7zkvc4",
+      "name": "home",
+      "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAxklEQVQ4EWNgoBAw4tD/H4c4hnoMAaBGXJphZqLoQeagaFxc6AzTAKZj+/ei8IEcsF6YARiaebjY0TUwBLZuQxdjRDEAZis2zcg6kQxiZEGWYGJmZuBiRxFClsbKZoKKwlyCVRFIUE7TGIyRFID14LTu9qXTcLWqeqZwNjoDpwHnHn9lMJLlhqu/dvYYAzYv4jQAWTPIFFwBCwsDuE2kMmCB99/f358kvRs3bgSpR0Tjs2fPSDIAphjuApgAiTRMP4nakJQDAHM/H+Ku9JCtAAAAAElFTkSuQmCC"
+    },
+    {
+      "id": "dbxjy236s",
+      "name": "warp",
+      "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA/klEQVQ4EWNgoBAwIun/j8QmhgnWy4KsMlihj+HLr7dgIVFuRYbvvz/B+TxswgycrHwMf/79YFhxNwdZG5z9312qGuQKvNhBPA8mD9aI4gKQLSAwO/g2w5vXbxhEREVQ6MpDlgx87GJgNTCCCcZAprFpBhkGAlysAshKGVAMgPkf3WYYH0UnlINiAEwBPhd8+/0BpgxMoxgACnkQgNmIToPkPv18BaLgAMWA11/vgyXwuQCuE8pAMQAmiW4zjA+TR6axGoDPBejRiJIOPnx/DjYcFN+4AHo0wgwApS4w8JNrAdPIgQWyFcZHigWQHkZYZoIbADGGaBKmn2gNGAoBWJ6F5yksgZ8AAAAASUVORK5CYII="
+    },
+    {
+      "id": "dom2pst4e",
+      "name": "missions",
+      "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYBAMAAAASWSDLAAAAGFBMVEWYPyVdIhAeHh/8/Px/f3//7NGDMhrbu5HCXuy6AAAARklEQVQY02NQQgIMqBxjY2MGCMDguMB4GBwgTxAEMDhpQA5cGRoHog4LhwGmjngOUK+xC9hWDE55aKhLKAhgcOAAnYMrdAB7TiPd4nkTuAAAAABJRU5ErkJggg=="
+    },
+    {
+      "id": "dwkwyz2y8",
+      "name": "rules",
+      "png": "iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAAsTAAALEwEAmpwYAAAABGdBTUEAALGPC/xhBQAAAH9JREFUeAGlUTsKgDAMjaVDcXMSRbd6ACdBEbyCp3F29zDexdVNKLgInRU/RcSCqK0+SEjCS15CDEqDBTSAhYusARzPfCXXDQEEmsBy0rLplkhdfG04ir8V5EHaCt+OZnzcjCvQyblSmOWQpPEjvSgrMMSnfdSDCrrZ3hVEoIoVCdgaFdqqTFYAAAAASUVORK5CYII="
+    },
+    {
+      "id": "dlnry9v3x",
+      "name": "tpa",
+      "png": "iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAAAsTAAALEwEAmpwYAAAABGdBTUEAALGPC/xhBQAAANVJREFUeAGVUiELwkAUfpM1WdziVhYEFVmxrE1sa/4Fk2C1iCLarIJJ/ANDELsDEREWLG5BWDLYxDC0Kvdkx43bBvvg7vG99333HscTVFX7QgGI5DoPK4mkvb1jnC56MO4vaf4ZfKCU9RIRp0EgI/n7NZLInWO8tGxOSDpxHSRrQIuskOXUUB91QdKtVBMLarjOVhCFLjeG2anxhrcXQh5YE35ruannimK+C7y/4XZ0QHx4WJiAAqqpwWnjJ4wxx5EOLwDHaIMiy1A1GnhYxGICoehq/ACpjUCt5hn3JwAAAABJRU5ErkJggg=="
+    }
+  ]
+}

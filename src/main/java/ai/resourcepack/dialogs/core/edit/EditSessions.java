@@ -82,7 +82,7 @@ public final class EditSessions {
      * Studio on this machine.
      */
     private String base() throws IOException {
-        String url = plugin.getConfig().getString("edit.url", "https://studio.resourcepack.ai");
+        String url = engine.config().getString("edit.url", "https://studio.resourcepack.ai");
         url = url.endsWith("/") ? url.substring(0, url.length() - 1) : url;
         URI uri;
         try {
@@ -125,7 +125,7 @@ public final class EditSessions {
         String namespace = dialogId.substring(0, dialogId.indexOf(':'));
         String name = dialogId.substring(dialogId.indexOf(':') + 1);
         String path = "drawn/" + namespace + "/" + name;
-        File dir = new File(plugin.getDataFolder(), path);
+        File dir = new File(engine.dataFolder(), path);
         Map<String, Object> spec;
         try {
             spec = DrawnFiles.read(dir.toPath());
@@ -134,7 +134,7 @@ public final class EditSessions {
             return;
         }
         EditWire.Open request = new EditWire.Open();
-        request.client = "DialogEngine/" + plugin.getDescription().getVersion();
+        request.client = "DialogEngine/" + engine.version();
         request.kind = "dialog";
         request.label = dialogId;
         request.minecraftVersion = Platform.minecraftVersion();
@@ -204,7 +204,7 @@ public final class EditSessions {
     private void apply(Live live, EditWire.Pull pull) {
         Player opener = live.opener == null ? null : Bukkit.getPlayer(live.opener);
         CommandSender tell = opener != null ? opener : Bukkit.getConsoleSender();
-        String expected = plugin.getDataFolder().toPath().relativize(live.file.toPath()).toString().replace('\\', '/');
+        String expected = engine.dataFolder().toPath().relativize(live.file.toPath()).toString().replace('\\', '/');
         if (pull.dialog == null || pull.dialog.spec == null || pull.dialog.built == null || pull.dialog.built.isEmpty()
                 || !expected.equals(pull.dialog.path) || !live.key.equals(pull.dialog.key)) {
             say(tell, "<red>The editor sent back something for a different dialog; nothing was written.");
@@ -261,9 +261,9 @@ public final class EditSessions {
             return;
         }
         String name = dialogId.substring(dialogId.indexOf(':') + 1);
-        String path = plugin.getDataFolder().toPath().relativize(dir.toPath()).toString().replace('\\', '/');
+        String path = engine.dataFolder().toPath().relativize(dir.toPath()).toString().replace('\\', '/');
         EditWire.Open request = new EditWire.Open();
-        request.client = "DialogEngine/" + plugin.getDescription().getVersion();
+        request.client = "DialogEngine/" + engine.version();
         request.kind = "dialog";
         request.label = dialogId;
         request.minecraftVersion = Platform.minecraftVersion();
@@ -303,7 +303,7 @@ public final class EditSessions {
         c.setRequestMethod(method);
         c.setConnectTimeout(10_000);
         c.setReadTimeout(30_000);
-        c.setRequestProperty("User-Agent", "DialogEngine/" + plugin.getDescription().getVersion());
+        c.setRequestProperty("User-Agent", "DialogEngine/" + engine.version());
         c.setRequestProperty("Accept", "application/json");
         if (token != null) c.setRequestProperty("Authorization", "Bearer " + token);
         if (body != null) {

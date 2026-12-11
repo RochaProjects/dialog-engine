@@ -72,6 +72,7 @@ public final class Clicks {
     private final Map<String, Bound> bound = new ConcurrentHashMap<>();
     private final SecureRandom random = new SecureRandom();
     private Plugin plugin;
+    private Listener listener;
     private boolean unreadable;
     /** How a click that failed closes the screen: the engine's close, which knows about the waiting screen. */
     private java.util.function.Consumer<Player> onFailure = Platform::closeDialog;
@@ -132,6 +133,10 @@ public final class Clicks {
 
     public void clear() {
         bound.clear();
+        if (listener != null) {
+            org.bukkit.event.HandlerList.unregisterAll(listener);
+            listener = null;
+        }
     }
 
     private void purge() {
@@ -169,16 +174,22 @@ public final class Clicks {
 
     /** Listens to whichever custom click event this server raises. Returns its name, or null for none. */
     public String listen(Plugin plugin) {
+        if (listener != null) {
+            org.bukkit.event.HandlerList.unregisterAll(listener);
+            listener = null;
+        }
         this.plugin = plugin;
         Listener holder = new Listener() {};
         Class<? extends Event> paper = eventClass("io.papermc.paper.event.player.PlayerCustomClickEvent");
         if (paper != null) {
             Bukkit.getPluginManager().registerEvent(paper, holder, EventPriority.NORMAL, (l, event) -> onPaper(event), plugin, true);
+            listener = holder;
             return "Paper";
         }
         Class<? extends Event> spigot = eventClass("org.bukkit.event.player.PlayerCustomClickEvent");
         if (spigot != null) {
             Bukkit.getPluginManager().registerEvent(spigot, holder, EventPriority.NORMAL, (l, event) -> onSpigot(event), plugin, true);
+            listener = holder;
             return "Spigot";
         }
         return null;

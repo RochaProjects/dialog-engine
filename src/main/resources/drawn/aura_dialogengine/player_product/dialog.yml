@@ -1,0 +1,278 @@
+{
+  "title": "Player Menu",
+  "hideTitle": true,
+  "externalTitle": "{player_title}",
+  "hideFooter": true,
+  "style": "dialog",
+  "after": "none",
+  "document": {
+    "column": [
+      {
+        "row": [
+          {
+            "text": "{player_title}",
+            "style": "heading",
+            "align": "left",
+            "scale": 1,
+            "icon": "ui:store",
+            "w": "grow"
+          },
+          {
+            "iconButton": "ui:arrow-left",
+            "tooltip": "Voltar para Comida"
+          }
+        ],
+        "w": "grow",
+        "h": 15,
+        "gap": 3,
+        "pad": 0,
+        "align": "start",
+        "cross": "center",
+        "name": "Heading"
+      },
+      {
+        "divider": true
+      },
+      {
+        "row": [
+          {
+            "icon": "head:steve",
+            "size": 16
+          },
+          {
+            "text": "{player_name}",
+            "style": "heading",
+            "align": "left",
+            "scale": 1,
+            "w": "fit"
+          },
+          {
+            "space": "grow"
+          },
+          {
+            "text": "{player_balance}",
+            "style": "accent",
+            "align": "left",
+            "scale": 1,
+            "w": "fit"
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 6,
+        "pad": 0,
+        "align": "start",
+        "cross": "center"
+      },
+      {
+        "row": [
+          {
+            "icon": "{player_product_icon}",
+            "size": 64
+          },
+          {
+            "column": [
+              {
+                "text": "{player_product_name}",
+                "style": "heading",
+                "align": "left",
+                "scale": 1,
+                "w": "grow"
+              },
+              {
+                "text": "{player_product_description}",
+                "style": "muted",
+                "align": "left",
+                "scale": 1,
+                "w": "grow"
+              },
+              {
+                "text": "{player_buy_unit}",
+                "style": "good",
+                "align": "left",
+                "scale": 1,
+                "w": "grow"
+              },
+              {
+                "text": "{player_sell_unit}",
+                "style": "accent",
+                "align": "left",
+                "scale": 1,
+                "w": "grow"
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 4,
+            "pad": 0,
+            "align": "start",
+            "cross": "start"
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 10,
+        "pad": 8,
+        "align": "center",
+        "cross": "center",
+        "surface": "well"
+      },
+      {
+        "text": "{player_quantity_label}",
+        "style": "heading",
+        "align": "left",
+        "scale": 1,
+        "icon": "ui:slider",
+        "w": "grow"
+      },
+      {
+        "row": [
+          {
+            "button": "{player_quantity_1}",
+            "look": "light",
+            "w": "grow",
+            "icon": "{player_quantity_1_icon}",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] quantity 1"
+            }
+          },
+          {
+            "button": "{player_quantity_16}",
+            "look": "light",
+            "w": "grow",
+            "icon": "{player_quantity_16_icon}",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] quantity 16"
+            }
+          },
+          {
+            "button": "{player_quantity_32}",
+            "look": "light",
+            "w": "grow",
+            "icon": "{player_quantity_32_icon}",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] quantity 32"
+            }
+          },
+          {
+            "button": "{player_quantity_64}",
+            "look": "light",
+            "w": "grow",
+            "icon": "{player_quantity_64_icon}",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] quantity 64"
+            }
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 4,
+        "pad": 0,
+        "align": "start",
+        "cross": "center"
+      },
+      {
+        "row": [
+          {
+            "text": "{player_buy_total}",
+            "style": "good",
+            "align": "left",
+            "scale": 1,
+            "w": "grow"
+          },
+          {
+            "space": "grow"
+          },
+          {
+            "text": "{player_sell_total}",
+            "style": "accent",
+            "align": "right",
+            "scale": 1,
+            "w": "grow"
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 4,
+        "pad": 5,
+        "align": "start",
+        "cross": "center",
+        "surface": "well"
+      },
+      {
+        "row": [
+          {
+            "button": "{player_sell_button}",
+            "icon": "item:gold_ingot",
+            "look": "light",
+            "w": "grow",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] {player_sell_action}"
+            }
+          },
+          {
+            "button": "{player_buy_button}",
+            "icon": "item:emerald",
+            "look": "light",
+            "w": "grow",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] {player_buy_action}"
+            }
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 5,
+        "pad": 0,
+        "align": "start",
+        "cross": "center"
+      },
+      {
+        "row": [
+          {
+            "button": "{player_back_footer}",
+            "look": "light",
+            "w": "fit",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] {player_back_action}"
+            }
+          },
+          {
+            "space": "grow"
+          },
+          {
+            "button": "{player_close}",
+            "look": "light",
+            "w": "fit",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] close"
+            }
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 4,
+        "pad": 0,
+        "align": "start",
+        "cross": "center"
+      }
+    ],
+    "w": "grow",
+    "h": "fit",
+    "gap": 6,
+    "pad": 4,
+    "align": "start",
+    "cross": "start",
+    "surface": "sheet",
+    "theme": "slate",
+    "name": "{player_title}"
+  }
+}

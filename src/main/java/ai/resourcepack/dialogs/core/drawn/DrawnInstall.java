@@ -17,6 +17,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.logging.Logger;
 
 /**
  * Drawn dialogs a plugin ships in its jar ({@code installDrawn}): the jar's
@@ -46,7 +47,18 @@ public final class DrawnInstall {
 
     /** @return whether anything was written */
     public static boolean install(Plugin owner, String namespace, Path into) throws IOException {
-        String version = owner.getName() + " " + owner.getDescription().getVersion();
+        return install(owner.getName(), owner.getDescription().getVersion(), owner::getResource,
+                owner.getLogger(), namespace, into);
+    }
+
+    public static boolean install(String ownerName, String ownerVersion, ClassLoader resources,
+                                  Logger logger, String namespace, Path into) throws IOException {
+        return install(ownerName, ownerVersion, resources::getResourceAsStream, logger, namespace, into);
+    }
+
+    private static boolean install(String ownerName, String ownerVersion, ResourceSource resources,
+                                   Logger logger, String namespace, Path into) throws IOException {
+        String version = ownerName + " " + ownerVersion;
         Path stamp = into.resolve(STAMP);
         Map<String, String> before = new LinkedHashMap<>();
         String had = null;
@@ -63,8 +75,8 @@ public final class DrawnInstall {
         // Every file the jar lists, by dialog.
         String prefix = "drawn/" + namespace + "/";
         Map<String, List<String>> dialogs = new TreeMap<>();
-        try (InputStream list = owner.getResource(prefix + "files.txt")) {
-            if (list == null) throw new IOException(owner.getName() + "'s jar has no " + prefix + "files.txt");
+        try (InputStream list = resources.open(prefix + "files.txt")) {
+            if (list == null) throw new IOException(ownerName + "'s jar has no " + prefix + "files.txt");
             for (String line : new String(list.readAllBytes(), StandardCharsets.UTF_8).split("\\R")) {
                 String name = line.trim().replace('\\', '/');
                 int slash = name.indexOf('/');
@@ -81,7 +93,7 @@ public final class DrawnInstall {
             String installed = before.get(d.getKey());
             if (Files.isRegularFile(yml) && (installed == null || !installed.equals(hash(Files.readAllBytes(yml))))) {
                 // The owner's now: changed since it was installed, or made by them under this name.
-                owner.getLogger().info("Kept drawn/" + namespace + "/" + d.getKey() + "/ as it is: it was changed on this server."
+                logger.info("Kept drawn/" + namespace + "/" + d.getKey() + "/ as it is: it was changed on this server."
                         + " Delete the folder to take this version's.");
                 if (installed != null) after.put(d.getKey(), installed);
                 continue;
@@ -90,8 +102,8 @@ public final class DrawnInstall {
             for (String file : d.getValue()) {
                 Path target = root.resolve(file).normalize();
                 if (!target.startsWith(dir)) continue;
-                try (InputStream in = owner.getResource(prefix + file)) {
-                    if (in == null) throw new IOException(owner.getName() + "'s jar lists " + prefix + file + " but has no such file");
+                try (InputStream in = resources.open(prefix + file)) {
+                    if (in == null) throw new IOException(ownerName + "'s jar lists " + prefix + file + " but has no such file");
                     Files.createDirectories(target.getParent());
                     Path part = target.resolveSibling(target.getFileName() + ".part");
                     Files.copy(in, part, StandardCopyOption.REPLACE_EXISTING);
@@ -114,6 +126,11 @@ public final class DrawnInstall {
         Files.createDirectories(root);
         Files.writeString(stamp, out, StandardCharsets.UTF_8);
         return true;
+    }
+
+    @FunctionalInterface
+    private interface ResourceSource {
+        InputStream open(String path);
     }
 
     /** Line endings do not count: a checkout may have turned them into CRLF. */

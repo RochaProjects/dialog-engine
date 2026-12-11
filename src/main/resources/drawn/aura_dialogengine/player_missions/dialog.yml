@@ -1,0 +1,269 @@
+{
+  "title": "Player Menu",
+  "hideTitle": true,
+  "externalTitle": "{player_title}",
+  "hideFooter": true,
+  "style": "dialog",
+  "after": "none",
+  "document": {
+    "column": [
+      {
+        "row": [
+          {
+            "text": "{player_title}",
+            "style": "heading",
+            "align": "left",
+            "scale": 1,
+            "icon": "ui:book",
+            "w": "grow"
+          },
+          {
+            "iconButton": "ui:arrow-left",
+            "tooltip": "Voltar ao menu"
+          }
+        ],
+        "w": "grow",
+        "h": 15,
+        "gap": 3,
+        "pad": 0,
+        "align": "start",
+        "cross": "center",
+        "name": "Heading"
+      },
+      {
+        "divider": true
+      },
+      {
+        "grid": [
+          {
+            "column": [
+              {
+                "row": [
+                  {
+                    "icon": "head:MHF_Zombie",
+                    "size": 24
+                  },
+                  {
+                    "column": [
+                      {
+                        "text": "{player_1_name}",
+                        "style": "heading",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "grow"
+                      },
+                      {
+                        "text": "{player_1_detail}",
+                        "style": "muted",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "grow"
+                      }
+                    ],
+                    "w": "grow",
+                    "h": "fit",
+                    "gap": 2,
+                    "pad": 0,
+                    "align": "start",
+                    "cross": "start"
+                  }
+                ],
+                "w": "grow",
+                "h": "fit",
+                "gap": 6,
+                "pad": 0,
+                "align": "center",
+                "cross": "center"
+              },
+              {
+                "button": "{player_1_button}",
+                "look": "light",
+                "w": "fit",
+                "icon": "ui:arrow-right",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:player] {player_1_action}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 5,
+            "pad": 6,
+            "align": "center",
+            "cross": "center",
+            "surface": "well"
+          },
+          {
+            "column": [
+              {
+                "row": [
+                  {
+                    "icon": "item:iron_pickaxe",
+                    "size": 24
+                  },
+                  {
+                    "column": [
+                      {
+                        "text": "{player_2_name}",
+                        "style": "heading",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "grow"
+                      },
+                      {
+                        "text": "{player_2_detail}",
+                        "style": "muted",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "grow"
+                      }
+                    ],
+                    "w": "grow",
+                    "h": "fit",
+                    "gap": 2,
+                    "pad": 0,
+                    "align": "start",
+                    "cross": "start"
+                  }
+                ],
+                "w": "grow",
+                "h": "fit",
+                "gap": 6,
+                "pad": 0,
+                "align": "center",
+                "cross": "center"
+              },
+              {
+                "button": "{player_2_button}",
+                "look": "light",
+                "w": "fit",
+                "icon": "ui:arrow-right",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:player] {player_2_action}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 5,
+            "pad": 6,
+            "align": "center",
+            "cross": "center",
+            "surface": "well"
+          },
+          {
+            "column": [
+              {
+                "row": [
+                  {
+                    "icon": "item:wheat",
+                    "size": 24
+                  },
+                  {
+                    "column": [
+                      {
+                        "text": "{player_3_name}",
+                        "style": "heading",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "grow"
+                      },
+                      {
+                        "text": "{player_3_detail}",
+                        "style": "muted",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "grow"
+                      }
+                    ],
+                    "w": "grow",
+                    "h": "fit",
+                    "gap": 2,
+                    "pad": 0,
+                    "align": "start",
+                    "cross": "start"
+                  }
+                ],
+                "w": "grow",
+                "h": "fit",
+                "gap": 6,
+                "pad": 0,
+                "align": "center",
+                "cross": "center"
+              },
+              {
+                "button": "{player_3_button}",
+                "look": "light",
+                "w": "fit",
+                "icon": "ui:arrow-right",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:player] {player_3_action}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 5,
+            "pad": 6,
+            "align": "center",
+            "cross": "center",
+            "surface": "well"
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 6,
+        "pad": 0,
+        "align": "center",
+        "cross": "center",
+        "columns": 2
+      },
+      {
+        "divider": true
+      },
+      {
+        "row": [
+          {
+            "button": "{player_back_footer}",
+            "look": "light",
+            "w": "fit",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] {player_back_action}"
+            }
+          },
+          {
+            "space": "grow"
+          },
+          {
+            "button": "{player_close}",
+            "look": "light",
+            "w": "fit",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] close"
+            }
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 4,
+        "pad": 0,
+        "align": "start",
+        "cross": "center"
+      }
+    ],
+    "w": "grow",
+    "h": "fit",
+    "gap": 6,
+    "pad": 4,
+    "align": "start",
+    "cross": "start",
+    "surface": "sheet",
+    "theme": "slate",
+    "name": "{player_title}"
+  }
+}

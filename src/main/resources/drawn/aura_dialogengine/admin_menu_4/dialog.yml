@@ -1,0 +1,1314 @@
+title: Aura Admin
+hideTitle: true
+externalTitle: Aura | ADMIN
+style: dialog
+after: none
+document:
+  row:
+  - column:
+    - field: Buscar...
+      icon: ui:search
+      w: grow
+      tooltip: Buscar um sistema para configurar.
+    - nav: Login
+      icon: ui:shield
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_1'
+      selected: false
+    - nav: Clã
+      icon: ui:person-add
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_1'
+      selected: false
+    - nav: Terreno
+      icon: ui:home
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_2'
+      selected: false
+    - nav: Mundos
+      icon: ui:grass
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_2'
+      selected: false
+    - nav: Teleportes
+      icon: ui:compass
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_3'
+      selected: false
+    - nav: Loja
+      icon: ui:cart
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_3'
+      selected: false
+    - nav: Cargos
+      icon: ui:crown
+      w: grow
+      selected: true
+      onClick:
+        action: page
+        value: cargos
+    - nav: NPCs
+      icon: ui:users
+      w: grow
+      onClick:
+        action: page
+        value: npcs
+      selected: false
+    - nav: Hologramas
+      icon: ui:chat
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_5'
+      selected: false
+    - nav: Backup
+      icon: ui:clock
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_5'
+      selected: false
+    - nav: Servidor
+      icon: ui:gamepad
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_6'
+      selected: false
+    - nav: Chat e Discord
+      icon: ui:chat
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_6'
+      selected: false
+    - nav: Módulos
+      icon: ui:gear
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_7'
+      selected: false
+    - nav: Segurança
+      icon: ui:lock
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_7'
+      selected: false
+    - nav: Pacotes
+      icon: ui:chest
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_8'
+      selected: false
+    w: fit
+    h: grow
+    gap: 5
+    pad: 4
+    align: start
+    cross: start
+    surface: sheet
+    name: Module Navigation
+  - column:
+    - column:
+      - row:
+        - text: Cargos
+          style: heading
+          align: left
+          scale: 1
+          icon: ui:eye
+          w: grow
+        - badge: ADMIN
+          color: '#b9000b'
+        - iconButton: ui:reset
+          tooltip: Restaurar valores deste módulo (prévia visual).
+        w: grow
+        h: 15
+        gap: 3
+        pad: 0
+        align: start
+        cross: center
+        name: Cargos e kits Heading
+      - divider: true
+      - text: Glyphs, recompensas iniciais, chaves e resgates de kits VIP.
+        style: muted
+        align: left
+        scale: 1
+        w: grow
+        wrap: true
+      - column:
+        - row:
+          - column:
+            - space: 4
+            - icon: ui:eye
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+            name: Ranks Module Icon
+          - column:
+            - space: 3
+            - text: Sistema VIP e cargos
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            - text: Ativa comandos e recursos de cargos/VIP.
+              style: muted
+              align: left
+              scale: 1
+              w: fit
+              wrap: true
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+            name: Ranks Module Text
+          - switch: true
+            words:
+            - Ativo
+            - Inativo
+            tooltip: Controle visual sem ação conectada.
+            bind: preview_ranks_module
+          w: grow
+          h: fit
+          gap: 5
+          pad: 0
+          align: start
+          cross: start
+          name: Ranks Module
+        - row:
+          - column:
+            - space: 4
+            - icon: ui:shield
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+            name: VIP Kit Single Use Icon
+          - column:
+            - space: 3
+            - text: Uso único por VIP
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            - text: Cada kit VIP pode ser resgatado uma vez.
+              style: muted
+              align: left
+              scale: 1
+              w: fit
+              wrap: true
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+            name: VIP Kit Single Use Text
+          - switch: false
+            words:
+            - Ativo
+            - Inativo
+            tooltip: Controle visual sem ação conectada.
+            bind: preview_vip_kit_single_use
+          w: grow
+          h: fit
+          gap: 5
+          pad: 0
+          align: start
+          cross: start
+          name: VIP Kit Single Use
+        - row:
+          - column:
+            - space: 4
+            - icon: ui:clock
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+            name: VIP Kit Cooldown Icon
+          - column:
+            - space: 3
+            - text: Intervalo de resgate
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            - text: Cooldown dos kits VIP em segundos (604800 = 7 dias).
+              style: muted
+              align: left
+              scale: 1
+              w: fit
+              wrap: true
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+            name: VIP Kit Cooldown Text
+          - stepper: 604800
+            min: 0
+            max: 31536000
+            step: 1
+            tooltip: Controle visual sem ação conectada.
+            unit: s
+            bind: preview_vip_kit_cooldown
+          w: grow
+          h: fit
+          gap: 5
+          pad: 0
+          align: start
+          cross: start
+          name: VIP Kit Cooldown
+        - row:
+          - column:
+            - space: 4
+            - icon: ui:clock
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+            name: VIP Kit Reset On Set Icon
+          - column:
+            - space: 3
+            - text: Reiniciar uso ao definir VIP
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            - text: Limpa o timer quando o cargo VIP é concedido.
+              style: muted
+              align: left
+              scale: 1
+              w: fit
+              wrap: true
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+            name: VIP Kit Reset On Set Text
+          - switch: true
+            words:
+            - Ativo
+            - Inativo
+            tooltip: Controle visual sem ação conectada.
+            bind: preview_vip_kit_reset_on_set
+          w: grow
+          h: fit
+          gap: 5
+          pad: 0
+          align: start
+          cross: start
+          name: VIP Kit Reset On Set
+        - row:
+          - column:
+            - space: 4
+            - icon: ui:clock
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+            name: Key Timer Interval Icon
+          - column:
+            - space: 3
+            - text: Timer de chaves
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            - text: Intervalo de jogo entre recompensas automáticas de chave.
+              style: muted
+              align: left
+              scale: 1
+              w: fit
+              wrap: true
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+            name: Key Timer Interval Text
+          - stepper: 3600
+            min: 60
+            max: 604800
+            step: 1
+            tooltip: Controle visual sem ação conectada.
+            unit: s
+            bind: preview_key_timer_interval
+          w: grow
+          h: fit
+          gap: 5
+          pad: 0
+          align: start
+          cross: start
+          name: Key Timer Interval
+        - row:
+          - column:
+            - space: 4
+            - icon: ui:coin
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+            name: Role Rewards Enabled Icon
+          - column:
+            - space: 3
+            - text: Recompensas iniciais por cargo
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            - text: Ativa recompensas configuradas em cargoRewards.roles.
+              style: muted
+              align: left
+              scale: 1
+              w: fit
+              wrap: true
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+            name: Role Rewards Enabled Text
+          - switch: true
+            words:
+            - Ativo
+            - Inativo
+            tooltip: Controle visual sem ação conectada.
+            bind: preview_role_rewards_enabled
+          w: grow
+          h: fit
+          gap: 5
+          pad: 0
+          align: start
+          cross: start
+          name: Role Rewards Enabled
+        - row:
+          - column:
+            - space: 4
+            - icon: ui:bell
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+            name: VIP Announcement Icon
+          - column:
+            - space: 3
+            - text: Anúncio ao se tornar VIP
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            - text: Exibe título/subtítulo global configurados.
+              style: muted
+              align: left
+              scale: 1
+              w: fit
+              wrap: true
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+            name: VIP Announcement Text
+          - switch: true
+            words:
+            - Ativo
+            - Inativo
+            tooltip: Controle visual sem ação conectada.
+            bind: preview_vip_announcement
+          w: grow
+          h: fit
+          gap: 5
+          pad: 0
+          align: start
+          cross: start
+          name: VIP Announcement
+        - row:
+          - column:
+            - space: 4
+            - icon: ui:clock
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+            name: VIP Announcement Stay Icon
+          - column:
+            - space: 3
+            - text: Duração do anúncio
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            - text: Tempo visível do título em ticks.
+              style: muted
+              align: left
+              scale: 1
+              w: fit
+              wrap: true
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+            name: VIP Announcement Stay Text
+          - stepper: 60
+            min: 0
+            max: 600
+            step: 1
+            tooltip: Controle visual sem ação conectada.
+            unit: ticks
+            bind: preview_vip_announcement_stay
+          w: grow
+          h: fit
+          gap: 5
+          pad: 0
+          align: start
+          cross: start
+          name: VIP Announcement Stay
+        - row:
+          - column:
+            - space: 4
+            - icon: ui:calendar
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+            name: Vote Announcement Icon
+          - column:
+            - space: 3
+            - text: Chaves de votação
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            - text: Anúncio de votos no chat.
+              style: muted
+              align: left
+              scale: 1
+              w: fit
+              wrap: true
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+            name: Vote Announcement Text
+          - switch: true
+            words:
+            - Ativo
+            - Inativo
+            tooltip: Controle visual sem ação conectada.
+            bind: preview_vote_announcement
+          w: grow
+          h: fit
+          gap: 5
+          pad: 0
+          align: start
+          cross: start
+          name: Vote Announcement
+        - row:
+          - column:
+            - space: 4
+            - icon: ui:eye
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - space: 3
+            - text: Glyph do cargo selecionado
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            - text: Glyph/cor vem do cadastro atual de cargos, não de IDs fixos.
+              style: muted
+              align: left
+              scale: 1
+              w: fit
+              wrap: true
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - field: Glyph e cor do cargo
+            icon: ui:eye
+            w: fit
+            tooltip: Campo ilustrativo para o cargo selecionado.
+            bind: preview_dynamic_vip_rank_glyph
+            onClick:
+              action: run_command
+              value: '[dialogengine:admin_edit] preview_dynamic_vip_rank_glyph'
+          w: grow
+          h: fit
+          gap: 5
+          pad: 0
+          align: start
+          cross: start
+          name: Dynamic VIP Rank Glyph
+        - row:
+          - column:
+            - space: 4
+            - icon: ui:window
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - space: 3
+            - text: ID da chave de recompensa
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            - text: Chave associada ao cargo selecionado; IDs vêm das caixas registradas.
+              style: muted
+              align: left
+              scale: 1
+              w: fit
+              wrap: true
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - field: ID da chave
+            icon: ui:window
+            w: fit
+            tooltip: Campo visual; chave selecionada pelo catálogo.
+            bind: preview_dynamic_cargo_key_id
+            onClick:
+              action: run_command
+              value: '[dialogengine:admin_edit] preview_dynamic_cargo_key_id'
+          w: grow
+          h: fit
+          gap: 5
+          pad: 0
+          align: start
+          cross: start
+          name: Dynamic Cargo Key ID
+        - row:
+          - column:
+            - space: 4
+            - icon: ui:crown
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - space: 3
+            - text: Cargo cadastrado
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            - text: Lista carregada dos cargos e kits definidos no servidor; não usa IDs fixos.
+              style: muted
+              align: left
+              scale: 1
+              w: fit
+              wrap: true
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - w: fit
+            tooltip: Digite um cargo registrado para editar glyph e chave inicial.
+            bind: adm_d47a5d98543e
+            field: 'ID do cargo (ex.: booster)'
+            onClick:
+              action: run_command
+              value: '[dialogengine:admin_edit] preview_cargo_din_mico_selecionado'
+          w: grow
+          h: fit
+          gap: 5
+          pad: 0
+          align: start
+          cross: start
+          name: Cargo dinâmico selecionado
+        - row:
+          - column:
+            - space: 4
+            - icon: ui:clock
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - space: 3
+            - text: Resgate do kit selecionado
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            - text: 'Política individual do kit: uso único ou intervalo configurado no cadastro.'
+              style: muted
+              align: left
+              scale: 1
+              w: fit
+              wrap: true
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - dropdown: Usar padrão do kit
+            options:
+            - Usar padrão do kit
+            - Resgate único
+            - Intervalo configurado
+            w: fit
+            tooltip: O cooldown individual fica no cadastro do kit VIP.
+            bind: adm_659d36a2df57
+          w: grow
+          h: fit
+          gap: 5
+          pad: 0
+          align: start
+          cross: start
+          name: Política individual de kit
+        w: grow
+        h: fit
+        gap: 6
+        pad: 4
+        align: start
+        cross: start
+        name: Cargos e kits Settings
+      w: grow
+      h: 374
+      gap: 6
+      pad: 4
+      align: start
+      cross: start
+      surface: sheet
+      name: Cargos
+    w: grow
+    h: fit
+    gap: 6
+    pad: 0
+    align: start
+    cross: start
+  w: grow
+  h: fit
+  gap: 8
+  pad: 0
+  align: start
+  cross: start
+  surface: sheet
+  theme: slate
+pages:
+- id: cargos
+  name: Cargos
+- id: npcs
+  name: NPCs
+  document:
+    row:
+    - column:
+      - field: Buscar...
+        icon: ui:search
+        w: grow
+        tooltip: Buscar um sistema para configurar.
+      - nav: Login
+        icon: ui:shield
+        w: grow
+        onClick:
+          action: run_command
+          value: '[dialogengine:admin_tab] admin_menu_1'
+        selected: false
+      - nav: Clã
+        icon: ui:person-add
+        w: grow
+        onClick:
+          action: run_command
+          value: '[dialogengine:admin_tab] admin_menu_1'
+        selected: false
+      - nav: Terreno
+        icon: ui:home
+        w: grow
+        onClick:
+          action: run_command
+          value: '[dialogengine:admin_tab] admin_menu_2'
+        selected: false
+      - nav: Mundos
+        icon: ui:grass
+        w: grow
+        onClick:
+          action: run_command
+          value: '[dialogengine:admin_tab] admin_menu_2'
+        selected: false
+      - nav: Teleportes
+        icon: ui:compass
+        w: grow
+        onClick:
+          action: run_command
+          value: '[dialogengine:admin_tab] admin_menu_3'
+        selected: false
+      - nav: Loja
+        icon: ui:cart
+        w: grow
+        onClick:
+          action: run_command
+          value: '[dialogengine:admin_tab] admin_menu_3'
+        selected: false
+      - nav: Cargos
+        icon: ui:crown
+        w: grow
+        onClick:
+          action: page
+          value: cargos
+        selected: false
+      - nav: NPCs
+        icon: ui:users
+        w: grow
+        selected: true
+        onClick:
+          action: page
+          value: npcs
+      - nav: Hologramas
+        icon: ui:chat
+        w: grow
+        onClick:
+          action: run_command
+          value: '[dialogengine:admin_tab] admin_menu_5'
+        selected: false
+      - nav: Backup
+        icon: ui:clock
+        w: grow
+        onClick:
+          action: run_command
+          value: '[dialogengine:admin_tab] admin_menu_5'
+        selected: false
+      - nav: Servidor
+        icon: ui:gamepad
+        w: grow
+        onClick:
+          action: run_command
+          value: '[dialogengine:admin_tab] admin_menu_6'
+        selected: false
+      - nav: Chat e Discord
+        icon: ui:chat
+        w: grow
+        onClick:
+          action: run_command
+          value: '[dialogengine:admin_tab] admin_menu_6'
+        selected: false
+      - nav: Módulos
+        icon: ui:gear
+        w: grow
+        onClick:
+          action: run_command
+          value: '[dialogengine:admin_tab] admin_menu_7'
+        selected: false
+      - nav: Segurança
+        icon: ui:lock
+        w: grow
+        onClick:
+          action: run_command
+          value: '[dialogengine:admin_tab] admin_menu_7'
+        selected: false
+      - nav: Pacotes
+        icon: ui:chest
+        w: grow
+        onClick:
+          action: run_command
+          value: '[dialogengine:admin_tab] admin_menu_8'
+        selected: false
+      w: fit
+      h: grow
+      gap: 5
+      pad: 4
+      align: start
+      cross: start
+      surface: sheet
+      name: Module Navigation
+    - column:
+      - column:
+        - row:
+          - text: NPCs
+            style: heading
+            align: left
+            scale: 1
+            icon: ui:gamepad
+            w: grow
+          - badge: ADMIN
+            color: '#b9000b'
+          - iconButton: ui:reset
+            tooltip: Restaurar valores deste módulo (prévia visual).
+          w: grow
+          h: 15
+          gap: 3
+          pad: 0
+          align: start
+          cross: center
+          name: NPCs e hologramas Heading
+        - divider: true
+        - text: Configuração global e catálogo de NPCs.
+          style: muted
+          align: left
+          scale: 1
+          w: grow
+          wrap: true
+        - column:
+          - row:
+            - column:
+              - space: 4
+              - icon: ui:gamepad
+                size: 9
+              w: fit
+              h: fit
+              gap: 0
+              pad: 0
+              align: start
+              cross: start
+              name: NPC Module Icon
+            - column:
+              - space: 3
+              - text: Sistema de NPCs
+                style: body
+                align: left
+                scale: 1
+                w: fit
+              - text: Ativa NPCs, comandos e interações.
+                style: muted
+                align: left
+                scale: 1
+                w: fit
+                wrap: true
+              w: grow
+              h: fit
+              gap: 1
+              pad: 0
+              align: start
+              cross: start
+              name: NPC Module Text
+            - switch: true
+              words:
+              - Ativo
+              - Inativo
+              tooltip: Controle visual sem ação conectada.
+              bind: preview_npc_module
+            w: grow
+            h: fit
+            gap: 5
+            pad: 0
+            align: start
+            cross: start
+            name: NPC Module
+          - row:
+            - column:
+              - space: 4
+              - icon: ui:eye
+                size: 9
+              w: fit
+              h: fit
+              gap: 0
+              pad: 0
+              align: start
+              cross: start
+              name: NPC Render Distance Icon
+            - column:
+              - space: 3
+              - text: Distância dos NPCs
+                style: body
+                align: left
+                scale: 1
+                w: fit
+              - text: Distância de renderização em chunks.
+                style: muted
+                align: left
+                scale: 1
+                w: fit
+                wrap: true
+              w: grow
+              h: fit
+              gap: 1
+              pad: 0
+              align: start
+              cross: start
+              name: NPC Render Distance Text
+            - stepper: 1
+              min: 1
+              max: 16
+              step: 1
+              tooltip: Controle visual sem ação conectada.
+              unit: chunks
+              bind: preview_npc_render_distance
+            w: grow
+            h: fit
+            gap: 5
+            pad: 0
+            align: start
+            cross: start
+            name: NPC Render Distance
+          - row:
+            - column:
+              - space: 4
+              - icon: ui:sidebar
+                size: 9
+              w: fit
+              h: fit
+              gap: 0
+              pad: 0
+              align: start
+              cross: start
+              name: NPC Hologram Offset Icon
+            - column:
+              - space: 3
+              - text: Altura do holograma
+                style: body
+                align: left
+                scale: 1
+                w: fit
+              - text: Offset padrão acima do NPC.
+                style: muted
+                align: left
+                scale: 1
+                w: fit
+                wrap: true
+              w: grow
+              h: fit
+              gap: 1
+              pad: 0
+              align: start
+              cross: start
+              name: NPC Hologram Offset Text
+            - stepper: 2
+              min: 0
+              max: 10
+              step: 1
+              tooltip: Controle visual sem ação conectada.
+              unit: blocos
+              bind: preview_npc_hologram_offset
+            w: grow
+            h: fit
+            gap: 5
+            pad: 0
+            align: start
+            cross: start
+            name: NPC Hologram Offset
+          - row:
+            - column:
+              - space: 4
+              - icon: ui:sidebar
+                size: 9
+              w: fit
+              h: fit
+              gap: 0
+              pad: 0
+              align: start
+              cross: start
+              name: NPC Model Hologram Gap Icon
+            - column:
+              - space: 3
+              - text: Espaço do modelo ao holograma
+                style: body
+                align: left
+                scale: 1
+                w: fit
+              - text: Separação padrão para NPCs com modelo 3D.
+                style: muted
+                align: left
+                scale: 1
+                w: fit
+                wrap: true
+              w: grow
+              h: fit
+              gap: 1
+              pad: 0
+              align: start
+              cross: start
+              name: NPC Model Hologram Gap Text
+            - stepper: 0.35
+              min: 0
+              max: 5
+              step: 1
+              tooltip: Controle visual sem ação conectada.
+              unit: blocos
+              bind: preview_npc_model_hologram_gap
+            w: grow
+            h: fit
+            gap: 5
+            pad: 0
+            align: start
+            cross: start
+            name: NPC Model Hologram Gap
+          - row:
+            - column:
+              - space: 4
+              - icon: ui:window
+                size: 9
+              w: fit
+              h: fit
+              gap: 0
+              pad: 0
+              align: start
+              cross: start
+              name: NPC Pack Required Icon
+            - column:
+              - space: 3
+              - text: Pack de modelos obrigatório
+                style: body
+                align: left
+                scale: 1
+                w: fit
+              - text: Exige o pack de modelos AuraNPC.
+                style: muted
+                align: left
+                scale: 1
+                w: fit
+                wrap: true
+              w: grow
+              h: fit
+              gap: 1
+              pad: 0
+              align: start
+              cross: start
+              name: NPC Pack Required Text
+            - switch: false
+              words:
+              - Ativo
+              - Inativo
+              tooltip: Controle visual sem ação conectada.
+              bind: preview_npc_pack_required
+            w: grow
+            h: fit
+            gap: 5
+            pad: 0
+            align: start
+            cross: start
+            name: NPC Pack Required
+          - row:
+            - column:
+              - space: 4
+              - icon: ui:window
+                size: 9
+              w: fit
+              h: fit
+              gap: 0
+              pad: 0
+              align: start
+              cross: start
+              name: NPC Geyser Bridge Icon
+            - column:
+              - space: 3
+              - text: Instalar bridge Geyser automaticamente
+                style: body
+                align: left
+                scale: 1
+                w: fit
+              - text: Instala a extensão bridge quando Geyser está disponível localmente.
+                style: muted
+                align: left
+                scale: 1
+                w: fit
+                wrap: true
+              w: grow
+              h: fit
+              gap: 1
+              pad: 0
+              align: start
+              cross: start
+              name: NPC Geyser Bridge Text
+            - switch: true
+              words:
+              - Ativo
+              - Inativo
+              tooltip: Controle visual sem ação conectada.
+              bind: preview_npc_geyser_bridge
+            w: grow
+            h: fit
+            gap: 5
+            pad: 0
+            align: start
+            cross: start
+            name: NPC Geyser Bridge
+          - row:
+            - column:
+              - space: 4
+              - icon: ui:window
+                size: 9
+              w: fit
+              h: fit
+              gap: 0
+              pad: 0
+              align: start
+              cross: start
+            - column:
+              - space: 3
+              - text: URL do pack de modelos
+                style: body
+                align: left
+                scale: 1
+                w: fit
+              - text: URL configurada para AuraNPC.
+                style: muted
+                align: left
+                scale: 1
+                w: fit
+                wrap: true
+              w: grow
+              h: fit
+              gap: 1
+              pad: 0
+              align: start
+              cross: start
+            - field: URL do pack
+              icon: ui:window
+              w: fit
+              tooltip: Campo visual para a URL do resource pack.
+              bind: preview_npc_model_pack_url
+              onClick:
+                action: run_command
+                value: '[dialogengine:admin_edit] preview_npc_model_pack_url'
+            w: grow
+            h: fit
+            gap: 5
+            pad: 0
+            align: start
+            cross: start
+            name: NPC Model Pack URL
+          - row:
+            - column:
+              - space: 4
+              - icon: ui:shield
+                size: 9
+              w: fit
+              h: fit
+              gap: 0
+              pad: 0
+              align: start
+              cross: start
+            - column:
+              - space: 3
+              - text: SHA-1 do pack de modelos
+                style: body
+                align: left
+                scale: 1
+                w: fit
+              - text: Hash usado para identificar a versão do pack.
+                style: muted
+                align: left
+                scale: 1
+                w: fit
+                wrap: true
+              w: grow
+              h: fit
+              gap: 1
+              pad: 0
+              align: start
+              cross: start
+            - field: SHA-1
+              icon: ui:shield
+              w: fit
+              tooltip: Campo visual para SHA-1.
+              bind: preview_npc_model_pack_sha
+              onClick:
+                action: run_command
+                value: '[dialogengine:admin_edit] preview_npc_model_pack_sha'
+            w: grow
+            h: fit
+            gap: 5
+            pad: 0
+            align: start
+            cross: start
+            name: NPC Model Pack SHA
+          w: grow
+          h: fit
+          gap: 6
+          pad: 4
+          align: start
+          cross: start
+          name: NPC Settings
+        w: grow
+        h: 374
+        gap: 6
+        pad: 4
+        align: start
+        cross: start
+        surface: sheet
+        name: NPCs
+      w: grow
+      h: fit
+      gap: 6
+      pad: 0
+      align: start
+      cross: start
+    w: grow
+    h: fit
+    gap: 8
+    pad: 0
+    align: start
+    cross: start
+    surface: sheet
+    theme: slate

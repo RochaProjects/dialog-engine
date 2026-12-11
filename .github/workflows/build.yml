@@ -1,0 +1,55 @@
+name: Build AuraExtension
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout Dialog Engine
+        uses: actions/checkout@v5
+        with:
+          path: dialog-engine
+
+      - name: Checkout AuraEssentials compile-time API
+        uses: actions/checkout@v5
+        with:
+          repository: RochaProjects/auraessentials_plugin
+          ref: 8b4ea444e691ebff8e54a589d1e3b6208e9335d7
+          path: auraessentials_plugin
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build AuraEssentials compile-time API
+        working-directory: auraessentials_plugin
+        run: mvn --batch-mode -DskipTests package
+
+      - name: Build and test Dialog Engine extension
+        working-directory: dialog-engine
+        run: >-
+          ./gradlew --no-daemon clean build
+          -PauraEssentialsJar=../auraessentials_plugin/target/auraessentials-1.0.6.jar
+
+      - name: Upload extension JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: aura-dialog-engine
+          path: dialog-engine/build/libs/aura-dialog-engine-1.0.0.jar
+          if-no-files-found: error
+          retention-days: 14

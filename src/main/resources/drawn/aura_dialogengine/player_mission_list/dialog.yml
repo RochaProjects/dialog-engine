@@ -1,0 +1,345 @@
+{
+  "title": "Player Menu",
+  "hideTitle": true,
+  "externalTitle": "{player_title}",
+  "hideFooter": true,
+  "style": "dialog",
+  "after": "none",
+  "document": {
+    "column": [
+      {
+        "row": [
+          {
+            "text": "{player_title}",
+            "style": "heading",
+            "align": "left",
+            "scale": 1,
+            "icon": "head:MHF_Zombie",
+            "w": "grow"
+          },
+          {
+            "iconButton": "ui:arrow-left",
+            "tooltip": "Voltar às categorias"
+          }
+        ],
+        "w": "grow",
+        "h": 15,
+        "gap": 3,
+        "pad": 0,
+        "align": "start",
+        "cross": "center",
+        "name": "Heading"
+      },
+      {
+        "divider": true
+      },
+      {
+        "column": [
+          {
+            "row": [
+              {
+                "icon": "{player_1_icon}",
+                "size": 24
+              },
+              {
+                "column": [
+                  {
+                    "text": "{player_1_name}",
+                    "style": "heading",
+                    "align": "left",
+                    "scale": 1,
+                    "w": "grow"
+                  },
+                  {
+                    "text": "{player_1_objective}",
+                    "style": "muted",
+                    "align": "left",
+                    "scale": 1,
+                    "w": "grow",
+                    "wrap": true
+                  },
+                  {
+                    "text": "{player_1_status}",
+                    "style": "accent",
+                    "align": "left",
+                    "scale": 1,
+                    "w": "grow"
+                  }
+                ],
+                "w": "grow",
+                "h": "fit",
+                "gap": 2,
+                "pad": 0,
+                "align": "start",
+                "cross": "start"
+              },
+              {
+                "button": "{player_1_button}",
+                "icon": "ui:arrow-right",
+                "look": "light",
+                "w": "fit",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:player] {player_1_action}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 6,
+            "pad": 6,
+            "align": "center",
+            "cross": "center",
+            "surface": "well"
+          },
+          {
+            "row": [
+              {
+                "icon": "{player_2_icon}",
+                "size": 24
+              },
+              {
+                "column": [
+                  {
+                    "text": "{player_2_name}",
+                    "style": "heading",
+                    "align": "left",
+                    "scale": 1,
+                    "w": "grow"
+                  },
+                  {
+                    "text": "{player_2_objective}",
+                    "style": "muted",
+                    "align": "left",
+                    "scale": 1,
+                    "w": "grow",
+                    "wrap": true
+                  },
+                  {
+                    "text": "{player_2_status}",
+                    "style": "accent",
+                    "align": "left",
+                    "scale": 1,
+                    "w": "grow"
+                  }
+                ],
+                "w": "grow",
+                "h": "fit",
+                "gap": 2,
+                "pad": 0,
+                "align": "start",
+                "cross": "start"
+              },
+              {
+                "button": "{player_2_button}",
+                "icon": "ui:arrow-right",
+                "look": "light",
+                "w": "fit",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:player] {player_2_action}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 6,
+            "pad": 6,
+            "align": "center",
+            "cross": "center",
+            "surface": "well"
+          },
+          {
+            "row": [
+              {
+                "icon": "{player_3_icon}",
+                "size": 24
+              },
+              {
+                "column": [
+                  {
+                    "text": "{player_3_name}",
+                    "style": "heading",
+                    "align": "left",
+                    "scale": 1,
+                    "w": "grow"
+                  },
+                  {
+                    "text": "{player_3_objective}",
+                    "style": "muted",
+                    "align": "left",
+                    "scale": 1,
+                    "w": "grow",
+                    "wrap": true
+                  },
+                  {
+                    "text": "{player_3_status}",
+                    "style": "accent",
+                    "align": "left",
+                    "scale": 1,
+                    "w": "grow"
+                  }
+                ],
+                "w": "grow",
+                "h": "fit",
+                "gap": 2,
+                "pad": 0,
+                "align": "start",
+                "cross": "start"
+              },
+              {
+                "button": "{player_3_button}",
+                "icon": "ui:arrow-right",
+                "look": "light",
+                "w": "fit",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:player] {player_3_action}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 6,
+            "pad": 6,
+            "align": "center",
+            "cross": "center",
+            "surface": "well"
+          },
+          {
+            "row": [
+              {
+                "icon": "{player_4_icon}",
+                "size": 24
+              },
+              {
+                "column": [
+                  {
+                    "text": "{player_4_name}",
+                    "style": "heading",
+                    "align": "left",
+                    "scale": 1,
+                    "w": "grow"
+                  },
+                  {
+                    "text": "{player_4_objective}",
+                    "style": "muted",
+                    "align": "left",
+                    "scale": 1,
+                    "w": "grow",
+                    "wrap": true
+                  },
+                  {
+                    "text": "{player_4_status}",
+                    "style": "accent",
+                    "align": "left",
+                    "scale": 1,
+                    "w": "grow"
+                  }
+                ],
+                "w": "grow",
+                "h": "fit",
+                "gap": 2,
+                "pad": 0,
+                "align": "start",
+                "cross": "start"
+              },
+              {
+                "button": "{player_4_button}",
+                "icon": "ui:arrow-right",
+                "look": "light",
+                "w": "fit",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:player] {player_4_action}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 6,
+            "pad": 6,
+            "align": "center",
+            "cross": "center",
+            "surface": "well"
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 4,
+        "pad": 0,
+        "align": "center",
+        "cross": "center"
+      },
+      {
+        "divider": true
+      },
+      {
+        "row": [
+          {
+            "button": "{player_prev}",
+            "icon": "ui:arrow-left",
+            "look": "light",
+            "w": "fit",
+            "tooltip": "Página anterior",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] {player_prev_action}"
+            }
+          },
+          {
+            "space": "grow"
+          },
+          {
+            "button": "{player_back_footer}",
+            "look": "light",
+            "w": "fit",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] {player_back_action}"
+            }
+          },
+          {
+            "button": "{player_close}",
+            "look": "light",
+            "w": "fit",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] close"
+            },
+            "tooltip": "Fechar esta tela"
+          },
+          {
+            "space": "grow"
+          },
+          {
+            "button": "{player_next}",
+            "icon": "ui:arrow-right",
+            "look": "light",
+            "w": "fit",
+            "tooltip": "Próxima página",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] {player_next_action}"
+            }
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 4,
+        "pad": 0,
+        "align": "start",
+        "cross": "center"
+      }
+    ],
+    "w": "grow",
+    "h": "fit",
+    "gap": 6,
+    "pad": 4,
+    "align": "start",
+    "cross": "start",
+    "surface": "sheet",
+    "theme": "slate",
+    "name": "{player_title}"
+  }
+}

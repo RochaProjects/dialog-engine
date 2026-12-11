@@ -1,0 +1,522 @@
+{
+  "title": "Choose Your Server",
+  "hideTitle": true,
+  "externalTitle": "{world_title}",
+  "style": "dialog",
+  "after": "none",
+  "document": {
+    "column": [
+      {
+        "row": [
+          {
+            "text": "{world_heading}",
+            "style": "heading",
+            "align": "left",
+            "scale": 1,
+            "icon": "ui:globe",
+            "w": "grow"
+          },
+          {
+            "iconButton": "ui:arrow-right",
+            "tooltip": "{world_next_tooltip}",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:page] next"
+            }
+          }
+        ],
+        "w": "grow",
+        "h": 15,
+        "gap": 3,
+        "pad": 0,
+        "align": "start",
+        "cross": "center",
+        "name": "Heading"
+      },
+      {
+        "divider": true
+      },
+      {
+        "row": [
+          {
+            "icon": "head:steve",
+            "size": 16
+          },
+          {
+            "text": "{world_choose}",
+            "style": "heading",
+            "align": "left",
+            "scale": 1,
+            "w": "fit"
+          },
+          {
+            "space": "grow"
+          },
+          {
+            "text": "{world_page_label}",
+            "style": "accent",
+            "align": "left",
+            "scale": 1,
+            "w": "fit"
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 6,
+        "pad": 0,
+        "align": "start",
+        "cross": "center"
+      },
+      {
+        "grid": [
+          {
+            "column": [
+              {
+                "row": [
+                  {
+                    "icon": "item:slime_ball",
+                    "size": 32
+                  },
+                  {
+                    "column": [
+                      {
+                        "text": "{world_1_name}",
+                        "style": "heading",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "fit"
+                      },
+                      {
+                        "text": "{world_1_environment}",
+                        "style": "good",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "fit"
+                      }
+                    ],
+                    "w": "fit",
+                    "h": "fit",
+                    "gap": 4,
+                    "pad": 0,
+                    "align": "start",
+                    "cross": "start"
+                  }
+                ],
+                "w": "fit",
+                "h": "fit",
+                "gap": 4,
+                "pad": 0,
+                "align": "start",
+                "cross": "center"
+              },
+              {
+                "text": "{world_1_count}",
+                "style": "body",
+                "align": "left",
+                "scale": 1,
+                "icon": "ui:users",
+                "w": "grow"
+              },
+              {
+                "button": "{world_1_button}",
+                "icon": "ui:arrow-right",
+                "look": "light",
+                "w": "grow",
+                "tooltip": "{world_1_tooltip}",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:world] {world_1_id}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 3,
+            "pad": 4,
+            "align": "start",
+            "cross": "start",
+            "surface": "well"
+          },
+          {
+            "column": [
+              {
+                "row": [
+                  {
+                    "icon": "item:map",
+                    "size": 32
+                  },
+                  {
+                    "column": [
+                      {
+                        "text": "{world_2_name}",
+                        "style": "heading",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "fit"
+                      },
+                      {
+                        "text": "{world_2_environment}",
+                        "style": "good",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "fit"
+                      }
+                    ],
+                    "w": "fit",
+                    "h": "fit",
+                    "gap": 4,
+                    "pad": 0,
+                    "align": "start",
+                    "cross": "start"
+                  }
+                ],
+                "w": "fit",
+                "h": "fit",
+                "gap": 4,
+                "pad": 0,
+                "align": "start",
+                "cross": "center"
+              },
+              {
+                "text": "{world_2_count}",
+                "style": "body",
+                "align": "left",
+                "scale": 1,
+                "icon": "ui:users",
+                "w": "grow"
+              },
+              {
+                "button": "{world_2_button}",
+                "icon": "ui:arrow-right",
+                "look": "light",
+                "w": "grow",
+                "tooltip": "{world_2_tooltip}",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:world] {world_2_id}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 3,
+            "pad": 4,
+            "align": "start",
+            "cross": "start",
+            "surface": "well"
+          },
+          {
+            "column": [
+              {
+                "row": [
+                  {
+                    "icon": "item:netherite_ingot",
+                    "size": 32
+                  },
+                  {
+                    "column": [
+                      {
+                        "text": "{world_3_name}",
+                        "style": "heading",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "fit"
+                      },
+                      {
+                        "text": "{world_3_environment}",
+                        "style": "good",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "fit"
+                      }
+                    ],
+                    "w": "fit",
+                    "h": "fit",
+                    "gap": 4,
+                    "pad": 0,
+                    "align": "start",
+                    "cross": "start"
+                  }
+                ],
+                "w": "fit",
+                "h": "fit",
+                "gap": 4,
+                "pad": 0,
+                "align": "start",
+                "cross": "center"
+              },
+              {
+                "text": "{world_3_count}",
+                "style": "body",
+                "align": "left",
+                "scale": 1,
+                "icon": "ui:users",
+                "w": "grow"
+              },
+              {
+                "button": "{world_3_button}",
+                "icon": "ui:arrow-right",
+                "look": "light",
+                "w": "grow",
+                "tooltip": "{world_3_tooltip}",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:world] {world_3_id}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 3,
+            "pad": 4,
+            "align": "start",
+            "cross": "start",
+            "surface": "well"
+          },
+          {
+            "column": [
+              {
+                "row": [
+                  {
+                    "icon": "item:ender_eye",
+                    "size": 32
+                  },
+                  {
+                    "column": [
+                      {
+                        "text": "{world_4_name}",
+                        "style": "heading",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "fit"
+                      },
+                      {
+                        "text": "{world_4_environment}",
+                        "style": "good",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "fit"
+                      }
+                    ],
+                    "w": "fit",
+                    "h": "fit",
+                    "gap": 4,
+                    "pad": 0,
+                    "align": "start",
+                    "cross": "start"
+                  }
+                ],
+                "w": "fit",
+                "h": "fit",
+                "gap": 4,
+                "pad": 0,
+                "align": "start",
+                "cross": "center"
+              },
+              {
+                "text": "{world_4_count}",
+                "style": "body",
+                "align": "left",
+                "scale": 1,
+                "icon": "ui:users",
+                "w": "grow"
+              },
+              {
+                "button": "{world_4_button}",
+                "icon": "ui:arrow-right",
+                "look": "light",
+                "w": "grow",
+                "tooltip": "{world_4_tooltip}",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:world] {world_4_id}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 3,
+            "pad": 4,
+            "align": "start",
+            "cross": "start",
+            "surface": "well"
+          },
+          {
+            "column": [
+              {
+                "row": [
+                  {
+                    "icon": "item:diamond_sword",
+                    "size": 32
+                  },
+                  {
+                    "column": [
+                      {
+                        "text": "{world_5_name}",
+                        "style": "heading",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "fit"
+                      },
+                      {
+                        "text": "{world_5_environment}",
+                        "style": "good",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "fit"
+                      }
+                    ],
+                    "w": "fit",
+                    "h": "fit",
+                    "gap": 4,
+                    "pad": 0,
+                    "align": "start",
+                    "cross": "start"
+                  }
+                ],
+                "w": "fit",
+                "h": "fit",
+                "gap": 4,
+                "pad": 0,
+                "align": "start",
+                "cross": "center"
+              },
+              {
+                "text": "{world_5_count}",
+                "style": "body",
+                "align": "left",
+                "scale": 1,
+                "icon": "ui:users",
+                "w": "grow"
+              },
+              {
+                "button": "{world_5_button}",
+                "icon": "ui:arrow-right",
+                "look": "light",
+                "w": "grow",
+                "tooltip": "{world_5_tooltip}",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:world] {world_5_id}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 3,
+            "pad": 4,
+            "align": "start",
+            "cross": "start",
+            "surface": "well"
+          },
+          {
+            "column": [
+              {
+                "row": [
+                  {
+                    "icon": "item:barrier",
+                    "size": 32
+                  },
+                  {
+                    "column": [
+                      {
+                        "text": "{world_6_name}",
+                        "style": "heading",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "fit"
+                      },
+                      {
+                        "text": "{world_6_environment}",
+                        "style": "good",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "fit"
+                      }
+                    ],
+                    "w": "fit",
+                    "h": "fit",
+                    "gap": 4,
+                    "pad": 0,
+                    "align": "start",
+                    "cross": "start"
+                  }
+                ],
+                "w": "fit",
+                "h": "fit",
+                "gap": 4,
+                "pad": 0,
+                "align": "start",
+                "cross": "center"
+              },
+              {
+                "text": "{world_6_count}",
+                "style": "body",
+                "align": "left",
+                "scale": 1,
+                "icon": "ui:users",
+                "w": "grow"
+              },
+              {
+                "button": "{world_6_button}",
+                "icon": "ui:arrow-right",
+                "look": "light",
+                "w": "grow",
+                "tooltip": "{world_6_tooltip}",
+                "onClick": {
+                  "action": "run_command",
+                  "value": "[dialogengine:world] {world_6_id}"
+                }
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 3,
+            "pad": 4,
+            "align": "start",
+            "cross": "start",
+            "surface": "well"
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 4,
+        "pad": 0,
+        "align": "center",
+        "cross": "center",
+        "columns": 3
+      }
+    ],
+    "w": "grow",
+    "h": "fit",
+    "gap": 6,
+    "pad": 4,
+    "align": "start",
+    "cross": "start",
+    "surface": "sheet",
+    "theme": "slate",
+    "name": "Our Worlds"
+  },
+  "contentWidth": 360,
+  "columns": 1,
+  "canCloseWithEscape": true,
+  "pause": false,
+  "showWarning": false,
+  "afterAction": "close",
+  "drawButtons": true,
+  "buttonPlacement": "footer",
+  "nudge": {
+    "x": 0,
+    "y": 0
+  },
+  "buttons": [
+    {
+      "id": "close",
+      "label": "{world_close}",
+      "width": 200,
+      "action": "none",
+      "value": ""
+    }
+  ],
+  "inputs": []
+}

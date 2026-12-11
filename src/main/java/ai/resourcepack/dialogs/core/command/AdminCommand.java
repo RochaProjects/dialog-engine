@@ -26,7 +26,7 @@ import java.util.Map;
  * <p>The command itself needs nothing: each subcommand checks its own
  * {@code dialogengine.<subcommand>} (see {@link #permissionFor}), and opening a
  * dialog on somebody else also needs {@code dialogengine.open.others}.
- * {@code dialogengine.admin} is a parent in plugin.yml that grants them all,
+ * {@code dialogengine.admin} is registered as a parent permission by the Aura extension,
  * never a node this class checks.
  */
 public final class AdminCommand implements TabExecutor {
@@ -95,7 +95,7 @@ public final class AdminCommand implements TabExecutor {
                 }
                 try {
                     java.io.File out = engine.drawnPack.export();
-                    say(sender, "Wrote the drawn dialog pack to <white>plugins/DialogEngine/" + out.getName()
+                    say(sender, "Wrote the drawn dialog pack to <white>" + engine.dataFolder().getPath() + "/" + out.getName()
                             + "</white>. Players download it from <white>" + Text.MM.escapeTags(engine.drawnPack.url()) + "</white>.");
                 } catch (java.io.IOException e) {
                     say(sender, "<red>Could not write it: " + Text.MM.escapeTags(String.valueOf(e.getMessage())));

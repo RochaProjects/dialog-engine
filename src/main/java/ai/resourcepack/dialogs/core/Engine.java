@@ -39,6 +39,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonParser;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -59,6 +60,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
@@ -73,6 +75,10 @@ public final class Engine implements DialogEngineAPI {
     private record Owned<T>(Plugin owner, T value) {}
 
     private final JavaPlugin plugin;
+    private final File dataFolder;
+    private final String version;
+    private final Supplier<FileConfiguration> externalConfig;
+    private final Runnable externalConfigReload;
     private final Renderer renderer = new Renderer(this);
     private final Actions actions = new Actions(this);
     private final Clicks clicks = new Clicks();
@@ -142,17 +148,41 @@ public final class Engine implements DialogEngineAPI {
     private Defs.After defaultAfter = Defs.After.SEAMLESS;
 
     public Engine(JavaPlugin plugin) {
+        this(plugin, plugin.getDataFolder(), null, null, plugin.getDescription().getVersion());
+    }
+
+    public Engine(JavaPlugin plugin, File dataFolder, FileConfiguration config) {
+        this(plugin, dataFolder, () -> config, () -> {}, plugin.getDescription().getVersion());
+    }
+
+    public Engine(JavaPlugin plugin, File dataFolder, Supplier<FileConfiguration> config,
+                  Runnable configReload) {
+        this(plugin, dataFolder, config, configReload, plugin.getDescription().getVersion());
+    }
+
+    public Engine(JavaPlugin plugin, File dataFolder, Supplier<FileConfiguration> config,
+                  Runnable configReload, String version) {
         this.plugin = plugin;
+        Platform.configure(plugin);
+        this.dataFolder = dataFolder;
+        this.version = version == null || version.isBlank() ? plugin.getDescription().getVersion() : version;
+        this.externalConfig = config;
+        this.externalConfigReload = configReload;
         this.commands = new OpenCommands(this, plugin);
-        folders.add(new Folder(plugin, null, new File(plugin.getDataFolder(), "dialogs")));
+        folders.add(new Folder(plugin, null, new File(dataFolder, "dialogs")));
+    }
+
+    public String version() {
+        return version;
     }
 
     // ------------------------------------------------------------------ loading
 
     /** Reads config.yml and every dialog. Returns the problems found. */
     public List<String> load() {
-        plugin.reloadConfig();
-        var cfg = plugin.getConfig();
+        if (externalConfig == null) plugin.reloadConfig();
+        else externalConfigReload.run();
+        var cfg = config();
         clickLifetime = Duration.ofMinutes(Math.max(1, cfg.getLong("click-lifetime-minutes", 30)));
         validationFormat = cfg.getString("validation-format", "<red>{error}");
         closeDelay = Math.max(0, cfg.getLong("close-delay-ticks", 10));
@@ -210,7 +240,7 @@ public final class Engine implements DialogEngineAPI {
     /** Drawn dialogs: Studio's, run on RP Engine's dialog code (DrawnDialogs). */
     public final DrawnDialogs drawn = new DrawnDialogs(this);
     /** The pack they are drawn with. */
-    public final DrawnPack drawnPack = new DrawnPack(this);
+    public final DrawnPack     drawnPack = new DrawnPack(this);
     /** The Quick Actions key (G): which dialogs are on it, and each joining player's copies. */
     public final QuickActions quick = new QuickActions(this);
 
@@ -283,7 +313,7 @@ public final class Engine implements DialogEngineAPI {
     private synchronized ai.resourcepack.common.host.JoinOrder joinOrder() {
         if (joinOrder == null) {
             joinOrder = new ai.resourcepack.common.host.JoinOrder(
-                    plugin.getDataFolder().toPath().resolve("cache").resolve("waits-for-other-packs.txt"));
+                    dataFolder.toPath().resolve("cache").resolve("waits-for-other-packs.txt"));
         }
         return joinOrder;
     }
@@ -414,6 +444,14 @@ public final class Engine implements DialogEngineAPI {
         return plugin;
     }
 
+    public File dataFolder() {
+        return dataFolder;
+    }
+
+    public FileConfiguration config() {
+        return externalConfig == null ? plugin.getConfig() : externalConfig.get();
+    }
+
     public Renderer renderer() {
         return renderer;
     }
@@ -447,7 +485,7 @@ public final class Engine implements DialogEngineAPI {
     }
 
     public String message(String key, String fallback) {
-        return plugin.getConfig().getString("messages." + key, fallback);
+        return config().getString("messages." + key, fallback);
     }
 
     public void warnOnce(String message) {
@@ -498,14 +536,18 @@ public final class Engine implements DialogEngineAPI {
     }
 
     public void shutdown() {
-        if (edits != null) edits.shutdown();
-        quick.shutdown();
-        drawn.shutdown();
-        drawnPack.stop();
-        commands.clear();
-        sessions.clear();
-        onScreen.clear();
-        clicks.clear();
+        try {
+            if (edits != null) edits.shutdown();
+            quick.shutdown();
+            drawn.shutdown();
+            drawnPack.stop();
+            commands.clear();
+            sessions.clear();
+            onScreen.clear();
+            clicks.clear();
+        } finally {
+            Platform.clear(plugin);
+        }
     }
 
     public void forget(Player player) {
@@ -1094,6 +1136,26 @@ public final class Engine implements DialogEngineAPI {
         }
         if (changed) {
             plugin.getLogger().info("Installed " + owner.getName() + " " + owner.getDescription().getVersion() + "'s drawn dialogs into drawn/" + ns + "/.");
+            reload();
+        }
+        return changed;
+    }
+
+    public boolean installDrawn(Plugin owner, String namespace, ClassLoader resources, String version) {
+        String ns = namespace.toLowerCase(Locale.ROOT);
+        if (!ns.matches("[a-z0-9_.\\-]+") || ns.equals("samples")) {
+            throw new IllegalArgumentException("namespace must be a-z, 0-9, _ . - and not samples");
+        }
+        boolean changed;
+        try {
+            changed = DrawnInstall.install(owner.getName(), version, resources, plugin.getLogger(),
+                    ns, new File(drawn.folder(), ns).toPath());
+        } catch (IOException e) {
+            plugin.getLogger().warning(owner.getName() + "'s drawn dialogs could not be installed: " + e.getMessage());
+            return false;
+        }
+        if (changed) {
+            plugin.getLogger().info("Installed " + version + "'s drawn dialogs into drawn/" + ns + "/.");
             reload();
         }
         return changed;

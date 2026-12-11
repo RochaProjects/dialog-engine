@@ -1,0 +1,606 @@
+title: Aura Admin
+hideTitle: true
+externalTitle: Aura | ADMIN
+style: dialog
+after: none
+document:
+  row:
+  - column:
+    - field: Buscar...
+      icon: ui:search
+      w: grow
+      tooltip: Buscar um sistema para configurar.
+    - nav: Login
+      icon: ui:shield
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_1'
+      selected: false
+    - nav: Clã
+      icon: ui:person-add
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_1'
+      selected: false
+    - nav: Terreno
+      icon: ui:home
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_2'
+      selected: false
+    - nav: Mundos
+      icon: ui:grass
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_2'
+      selected: false
+    - nav: Teleportes
+      icon: ui:compass
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_3'
+      selected: false
+    - nav: Loja
+      icon: ui:cart
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_3'
+      selected: false
+    - nav: Cargos
+      icon: ui:crown
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_4'
+      selected: false
+    - nav: NPCs
+      icon: ui:users
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_4'
+      selected: false
+    - nav: Hologramas
+      icon: ui:chat
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_5'
+      selected: false
+    - nav: Backup
+      icon: ui:clock
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_5'
+      selected: false
+    - nav: Servidor
+      icon: ui:gamepad
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_6'
+      selected: false
+    - nav: Chat e Discord
+      icon: ui:chat
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_6'
+      selected: false
+    - nav: Módulos
+      icon: ui:gear
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_7'
+      selected: false
+    - nav: Segurança
+      icon: ui:lock
+      w: grow
+      onClick:
+        action: run_command
+        value: '[dialogengine:admin_tab] admin_menu_7'
+      selected: false
+    - nav: Pacotes
+      icon: ui:chest
+      w: grow
+      selected: true
+      onClick:
+        action: page
+        value: pacotes
+    w: fit
+    h: grow
+    gap: 5
+    pad: 4
+    align: start
+    cross: start
+    surface: sheet
+    name: Module Navigation
+  - column:
+    - column:
+      - row:
+        - text: Pacotes
+          style: heading
+          align: left
+          scale: 1
+          icon: ui:download
+          w: grow
+        - badge: ADMIN
+          color: '#b9000b'
+        - iconButton: ui:reset
+          tooltip: Restaurar os valores visuais desta tela.
+        w: grow
+        h: 15
+        gap: 3
+        pad: 0
+        align: start
+        cross: center
+        name: Pacotes Heading
+      - column:
+        - row:
+          - column:
+            - icon: ui:download
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - text: Resource pack Java
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - switch: true
+            words:
+            - Ativo
+            - Inativo
+            tooltip: Envia o pack Java aos jogadores.
+            bind: preview_resource_pack_java
+          w: grow
+          h: fit
+          gap: 5
+          pad: 1
+          align: start
+          cross: start
+          name: Resource pack Java
+        - row:
+          - column:
+            - icon: ui:link
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - text: URL do pack Java
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - field: https://gitlab.com/rochaproject/archive/-/raw/main/auraessentials/kingdoms-glyph-pack-1.21.10.zip?ref_type=heads
+            w: fit
+            tooltip: Link direto para o ZIP do resource pack.
+            bind: preview_url_do_pack_java
+            onClick:
+              action: run_command
+              value: '[dialogengine:admin_edit] preview_url_do_pack_java'
+          w: grow
+          h: fit
+          gap: 5
+          pad: 1
+          align: start
+          cross: start
+          name: URL do pack Java
+        - row:
+          - column:
+            - icon: ui:hash
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - text: SHA-1 do pack Java
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - field: ebe66d03811972e019f7d629b1f879784a2e3833
+            w: fit
+            tooltip: Hash usado para detectar atualização do pack.
+            bind: preview_sha_1_do_pack_java
+            onClick:
+              action: run_command
+              value: '[dialogengine:admin_edit] preview_sha_1_do_pack_java'
+          w: grow
+          h: fit
+          gap: 5
+          pad: 1
+          align: start
+          cross: start
+          name: SHA-1 do pack Java
+        - row:
+          - column:
+            - icon: ui:shield
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - text: Pack obrigatório no Java
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - switch: true
+            words:
+            - Ativo
+            - Inativo
+            tooltip: Recusa a entrada se o pack obrigatório for recusado.
+            bind: preview_pack_obrigat_rio_no_java
+          w: grow
+          h: fit
+          gap: 5
+          pad: 1
+          align: start
+          cross: start
+          name: Pack obrigatório no Java
+        - row:
+          - column:
+            - icon: ui:refresh
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - text: Reenviar pack a cada entrada
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - switch: true
+            words:
+            - Ativo
+            - Inativo
+            tooltip: Solicita novamente o pack em cada conexão.
+            bind: adm_a464446e480a
+          w: grow
+          h: fit
+          gap: 5
+          pad: 1
+          align: start
+          cross: start
+          name: Reenviar pack a cada entrada
+        - row:
+          - column:
+            - icon: ui:download
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - text: Resource pack Bedrock
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - switch: true
+            words:
+            - Ativo
+            - Inativo
+            tooltip: Gerencia a cópia/configuração do pack Bedrock quando Geyser local está disponível.
+            bind: preview_resource_pack_bedrock
+          w: grow
+          h: fit
+          gap: 5
+          pad: 1
+          align: start
+          cross: start
+          name: Resource pack Bedrock
+        - row:
+          - column:
+            - icon: ui:link
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - text: URL do pack Bedrock
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - field: https://gitlab.com/rochaproject/archive/-/raw/main/auraessentials/bedrock-glyph-pack.mcpack?ref_type=heads
+            w: fit
+            tooltip: Link direto do arquivo .mcpack.
+            bind: preview_url_do_pack_bedrock
+            onClick:
+              action: run_command
+              value: '[dialogengine:admin_edit] preview_url_do_pack_bedrock'
+          w: grow
+          h: fit
+          gap: 5
+          pad: 1
+          align: start
+          cross: start
+          name: URL do pack Bedrock
+        - row:
+          - column:
+            - icon: ui:hash
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - text: SHA-1 do pack Bedrock
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - field: 9b093f04b891ad8b4a20c2921c85f51a5b72c0e5
+            w: fit
+            tooltip: Hash para detectar mudança no pack Bedrock.
+            bind: preview_sha_1_do_pack_bedrock
+            onClick:
+              action: run_command
+              value: '[dialogengine:admin_edit] preview_sha_1_do_pack_bedrock'
+          w: grow
+          h: fit
+          gap: 5
+          pad: 1
+          align: start
+          cross: start
+          name: SHA-1 do pack Bedrock
+        - row:
+          - column:
+            - icon: ui:link
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - text: URL da extensão Relíquias
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - field: https://gitlab.com/rochaproject/archive/-/raw/main/auraessentials/reliquias-dos-herois-1.0.0-obf.jar
+            w: fit
+            tooltip: Origem de download da extensão Aura.
+            bind: adm_5909af876945
+            onClick:
+              action: run_command
+              value: '[dialogengine:admin_edit] preview_url_da_extens_o_rel_quias'
+          w: grow
+          h: fit
+          gap: 5
+          pad: 1
+          align: start
+          cross: start
+          name: URL da extensão Relíquias
+        - row:
+          - column:
+            - icon: ui:hash
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - text: SHA-256 da extensão Relíquias
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - field: 7039c980298352baae62cf8ae49ea502c2effd76b0e5468427374b347b5262c0
+            w: fit
+            tooltip: Hash usado na validação e atualização automática.
+            bind: adm_65cefefebc07
+            onClick:
+              action: run_command
+              value: '[dialogengine:admin_edit] preview_sha_256_da_extens_o_rel_quias'
+          w: grow
+          h: fit
+          gap: 5
+          pad: 1
+          align: start
+          cross: start
+          name: SHA-256 da extensão Relíquias
+        - row:
+          - column:
+            - icon: ui:link
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - text: URL da extensão DialogEngine
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - field: https://gitlab.com/rochaproject/archive/-/raw/main/auraessentials/aura-dialog-engine-1.0.0.jar
+            w: fit
+            tooltip: Origem de download da extensão de dialogs.
+            bind: adm_a1ce5d6522b0
+            onClick:
+              action: run_command
+              value: '[dialogengine:admin_edit] preview_url_da_extens_o_dialogengine'
+          w: grow
+          h: fit
+          gap: 5
+          pad: 1
+          align: start
+          cross: start
+          name: URL da extensão DialogEngine
+        - row:
+          - column:
+            - icon: ui:hash
+              size: 9
+            w: fit
+            h: fit
+            gap: 0
+            pad: 0
+            align: start
+            cross: start
+          - column:
+            - text: SHA-256 da extensão DialogEngine
+              style: body
+              align: left
+              scale: 1
+              w: fit
+            w: grow
+            h: fit
+            gap: 1
+            pad: 0
+            align: start
+            cross: start
+          - field: Gerenciado pelo plugin
+            w: fit
+            tooltip: SHA padrão do JAR da extensão, mantido nos defaults do AuraEssentials.
+            bind: adm_13382d9ff88e
+            onClick:
+              action: run_command
+              value: '[dialogengine:admin_edit] preview_sha_256_da_extens_o_dialogengine'
+          w: grow
+          h: fit
+          gap: 5
+          pad: 1
+          align: start
+          cross: start
+          name: SHA-256 da extensão DialogEngine
+        w: grow
+        h: fit
+        gap: 6
+        pad: 4
+        align: start
+        cross: start
+        name: Pacotes Settings
+      w: grow
+      h: 374
+      gap: 6
+      pad: 4
+      align: start
+      cross: start
+      surface: sheet
+      name: Pacotes
+    w: grow
+    h: fit
+    gap: 6
+    pad: 0
+    align: start
+    cross: start
+  w: grow
+  h: fit
+  gap: 8
+  pad: 0
+  align: start
+  cross: start
+  surface: sheet
+  theme: slate
+pages:
+- id: pacotes
+  name: Pacotes

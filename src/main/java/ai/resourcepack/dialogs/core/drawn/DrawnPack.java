@@ -101,7 +101,7 @@ public final class DrawnPack {
     /** Whether the pack as built replaces any core shader. */
     private volatile boolean holdsShaders;
     /** Where the last build read the drawings from, for a rebuild when the other plugins' packs change. */
-    private File lastRoot;
+    private volatile File lastRoot;
     /** Whether the last build was asked for the hidden button's shader, for the same rebuild. */
     private boolean lastHiddenButtons;
     /** Other plugins' item pictures, for a drawing's live item slots. See {@link ItemPictures}. */
@@ -129,12 +129,12 @@ public final class DrawnPack {
 
             @Override
             public boolean mergeEnabled() {
-                return engine.plugin().getConfig().getBoolean("shaders.merge", true);
+                return engine.config().getBoolean("shaders.merge", true);
             }
 
             @Override
             public boolean notifyPlayers() {
-                return engine.plugin().getConfig().getBoolean("shaders.notify-players", true);
+                return engine.config().getBoolean("shaders.notify-players", true);
             }
 
             @Override
@@ -162,7 +162,7 @@ public final class DrawnPack {
             // Finding the packs walks every plugin's folder (up to 20,000 entries each), so it is
             // done off the global thread, which on a big server it would hold for a second or more.
             if (!itemPicturesOn()) return;
-            Path own = engine.plugin().getDataFolder().toPath();
+            Path own = engine.dataFolder().toPath();
             List<Path> others = otherFolders();
             String before = picturesFingerprint;
             Tasks.async(engine.plugin(), () -> {
@@ -216,14 +216,20 @@ public final class DrawnPack {
 
     /** Every resource pack on the server to read items from: {@code item-packs/}, then every other plugin's folder. */
     private List<Path> itemPacks() {
-        return ItemPictures.locate(engine.plugin().getDataFolder().toPath(), otherFolders());
+        return ItemPictures.locate(engine.dataFolder().toPath(), otherFolders());
     }
 
     /** Every other plugin's data folder. */
     private List<Path> otherFolders() {
         List<Path> others = new ArrayList<>();
+        Path engineData = engine.dataFolder().toPath();
+        Path hostData = engine.plugin().getDataFolder().toPath();
+        if (!engineData.equals(hostData)) others.add(hostData);
         for (Plugin other : engine.plugin().getServer().getPluginManager().getPlugins()) {
-            if (other != engine.plugin()) others.add(other.getDataFolder().toPath());
+            if (other != engine.plugin() && !other.getDataFolder().toPath().equals(engineData)
+                    && !other.getDataFolder().toPath().equals(hostData)) {
+                others.add(other.getDataFolder().toPath());
+            }
         }
         return others;
     }
@@ -248,7 +254,7 @@ public final class DrawnPack {
                 engine.plugin().getLogger().info("Drawn dialogs found no custom item pictures to show in item slots ("
                         + (built.packs().isEmpty() ? "no resource pack in other plugins' folders"
                                 : "read " + built.packs().size() + " pack" + (built.packs().size() == 1 ? "" : "s") + ", none with a flat item")
-                        + "). Put the pack your players get in " + engine.plugin().getDataFolder().getName() + "/item-packs/ to show its items.");
+                        + "). Put the pack your players get in " + engine.dataFolder().getName() + "/item-packs/ to show its items.");
             }
         } catch (RuntimeException | LinkageError e) {
             engine.plugin().getLogger().warning("Could not draw other plugins' items for drawn dialogs: " + e);
@@ -289,8 +295,8 @@ public final class DrawnPack {
     }
 
     private org.bukkit.configuration.ConfigurationSection cfg() {
-        var c = engine.plugin().getConfig().getConfigurationSection("pack");
-        return c != null ? c : engine.plugin().getConfig().createSection("pack");
+        var c = engine.config().getConfigurationSection("pack");
+        return c != null ? c : engine.config().createSection("pack");
     }
 
     /**
@@ -478,7 +484,7 @@ public final class DrawnPack {
         if (bytes == null || sum == null || sum.equals(hosted)) return;
         if (uploads == null) {
             uploads = Executors.newSingleThreadScheduledExecutor(daemon("DialogEngine pack upload"));
-            uploader = new PackUploader(PackUploader.HOST, "DialogEngine/" + engine.plugin().getDescription().getVersion());
+            uploader = new PackUploader(PackUploader.HOST, "DialogEngine/" + engine.version());
             // Keeps the pack on the host, which forgets one nobody has touched for 30 days, and tries a failed upload again.
             uploads.scheduleWithFixedDelay(() -> {
                 String now = sha1;
@@ -570,7 +576,7 @@ public final class DrawnPack {
 
     /** Writes the zip to {@code drawn-pack.zip}, for a server that merges it into its own pack. */
     public File export() throws IOException {
-        File out = new File(engine.plugin().getDataFolder(), "drawn-pack.zip");
+        File out = new File(engine.dataFolder(), "drawn-pack.zip");
         Files.write(out.toPath(), zip);
         return out;
     }
@@ -827,6 +833,7 @@ public final class DrawnPack {
         if (uploads != null) uploads.shutdownNow();
         uploads = null;
         awaitingUpload.clear();
+        lastRoot = null;
         if (server != null) server.close();
         server = null;
         servedPort = -1;

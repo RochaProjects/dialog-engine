@@ -1,9 +1,8 @@
 package ai.resourcepack.dialogs.api;
 
 /**
- * The way in. {@code DialogEngine.api()} from any plugin that declares
- * {@code depend: [DialogEngine]} (or {@code softdepend}, after checking the
- * plugin is enabled).
+ * The way into the runtime bundled in the AuraEssentials extension. This API
+ * is available to code loaded by that extension's class loader.
  *
  * <pre>{@code
  * DialogEngineAPI dialogs = DialogEngine.api();
@@ -19,12 +18,12 @@ public final class DialogEngine {
     /**
      * The running engine.
      *
-     * @throws IllegalStateException when Dialog Engine is not enabled
+     * @throws IllegalStateException when the Aura extension has not initialized the runtime
      */
     public static DialogEngineAPI api() {
         DialogEngineAPI current = api;
         if (current == null) {
-            throw new IllegalStateException("Dialog Engine is not enabled. Add depend: [DialogEngine] to your plugin.yml.");
+            throw new IllegalStateException("The Dialog Engine Aura extension is not initialized.");
         }
         return current;
     }
@@ -34,7 +33,7 @@ public final class DialogEngine {
         return api != null;
     }
 
-    /** Internal: set by the plugin on enable and cleared on disable. */
+    /** Internal: set by the Aura extension on enable and cleared on disable. */
     public static void set(DialogEngineAPI engine) {
         api = engine;
     }

@@ -1,0 +1,465 @@
+{
+  "title": "Player Menu",
+  "hideTitle": true,
+  "externalTitle": "{player_title}",
+  "hideFooter": true,
+  "style": "dialog",
+  "after": "none",
+  "document": {
+    "column": [
+      {
+        "row": [
+          {
+            "text": "{player_title}",
+            "style": "heading",
+            "align": "left",
+            "scale": 1,
+            "icon": "item:cooked_beef",
+            "w": "grow"
+          },
+          {
+            "iconButton": "ui:arrow-left",
+            "tooltip": "Voltar às categorias"
+          }
+        ],
+        "w": "grow",
+        "h": 15,
+        "gap": 3,
+        "pad": 0,
+        "align": "start",
+        "cross": "center",
+        "name": "Heading"
+      },
+      {
+        "divider": true
+      },
+      {
+        "row": [
+          {
+            "icon": "head:steve",
+            "size": 16
+          },
+          {
+            "text": "{player_name}",
+            "style": "heading",
+            "align": "left",
+            "scale": 1,
+            "w": "grow"
+          },
+          {
+            "space": "grow"
+          },
+          {
+            "text": "{player_balance}",
+            "style": "accent",
+            "align": "left",
+            "scale": 1,
+            "w": "grow"
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 6,
+        "pad": 0,
+        "align": "start",
+        "cross": "center"
+      },
+      {
+        "grid": [
+          {
+            "column": [
+              {
+                "row": [
+                  {
+                    "icon": "{player_1_icon}",
+                    "size": 24
+                  },
+                  {
+                    "column": [
+                      {
+                        "text": "{player_1_name}",
+                        "style": "heading",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "grow"
+                      },
+                      {
+                        "text": "{player_1_detail}",
+                        "style": "muted",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "grow"
+                      }
+                    ],
+                    "w": "grow",
+                    "h": "fit",
+                    "gap": 2,
+                    "pad": 0,
+                    "align": "start",
+                    "cross": "start"
+                  }
+                ],
+                "w": "grow",
+                "h": "fit",
+                "gap": 6,
+                "pad": 0,
+                "align": "center",
+                "cross": "center"
+              },
+              {
+                "row": [
+                  {
+                    "button": "{player_1_buy_button}",
+                    "look": "light",
+                    "w": "fit",
+                    "icon": "item:emerald",
+                    "onClick": {
+                      "action": "run_command",
+                      "value": "[dialogengine:player] {player_1_buy_action}"
+                    }
+                  },
+                  {
+                    "button": "{player_1_sell_button}",
+                    "look": "light",
+                    "w": "fit",
+                    "icon": "item:gold_ingot",
+                    "onClick": {
+                      "action": "run_command",
+                      "value": "[dialogengine:player] {player_1_sell_action}"
+                    }
+                  }
+                ],
+                "w": "grow",
+                "h": "fit",
+                "gap": 4,
+                "pad": 0,
+                "align": "start",
+                "cross": "center"
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 4,
+            "pad": 6,
+            "align": "start",
+            "cross": "center",
+            "surface": "well"
+          },
+          {
+            "column": [
+              {
+                "row": [
+                  {
+                    "icon": "{player_2_icon}",
+                    "size": 24
+                  },
+                  {
+                    "column": [
+                      {
+                        "text": "{player_2_name}",
+                        "style": "heading",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "grow"
+                      },
+                      {
+                        "text": "{player_2_detail}",
+                        "style": "muted",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "grow"
+                      }
+                    ],
+                    "w": "grow",
+                    "h": "fit",
+                    "gap": 2,
+                    "pad": 0,
+                    "align": "start",
+                    "cross": "start"
+                  }
+                ],
+                "w": "grow",
+                "h": "fit",
+                "gap": 6,
+                "pad": 0,
+                "align": "center",
+                "cross": "center"
+              },
+              {
+                "row": [
+                  {
+                    "button": "{player_2_buy_button}",
+                    "look": "light",
+                    "w": "fit",
+                    "icon": "item:emerald",
+                    "onClick": {
+                      "action": "run_command",
+                      "value": "[dialogengine:player] {player_2_buy_action}"
+                    }
+                  },
+                  {
+                    "button": "{player_2_sell_button}",
+                    "look": "light",
+                    "w": "fit",
+                    "icon": "item:gold_ingot",
+                    "onClick": {
+                      "action": "run_command",
+                      "value": "[dialogengine:player] {player_2_sell_action}"
+                    }
+                  }
+                ],
+                "w": "grow",
+                "h": "fit",
+                "gap": 4,
+                "pad": 0,
+                "align": "start",
+                "cross": "center"
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 4,
+            "pad": 6,
+            "align": "start",
+            "cross": "center",
+            "surface": "well"
+          },
+          {
+            "column": [
+              {
+                "row": [
+                  {
+                    "icon": "{player_3_icon}",
+                    "size": 24
+                  },
+                  {
+                    "column": [
+                      {
+                        "text": "{player_3_name}",
+                        "style": "heading",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "grow"
+                      },
+                      {
+                        "text": "{player_3_detail}",
+                        "style": "muted",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "grow"
+                      }
+                    ],
+                    "w": "grow",
+                    "h": "fit",
+                    "gap": 2,
+                    "pad": 0,
+                    "align": "start",
+                    "cross": "start"
+                  }
+                ],
+                "w": "grow",
+                "h": "fit",
+                "gap": 6,
+                "pad": 0,
+                "align": "center",
+                "cross": "center"
+              },
+              {
+                "row": [
+                  {
+                    "button": "{player_3_buy_button}",
+                    "look": "light",
+                    "w": "fit",
+                    "icon": "item:emerald",
+                    "onClick": {
+                      "action": "run_command",
+                      "value": "[dialogengine:player] {player_3_buy_action}"
+                    }
+                  },
+                  {
+                    "button": "{player_3_sell_button}",
+                    "look": "light",
+                    "w": "fit",
+                    "icon": "item:gold_ingot",
+                    "onClick": {
+                      "action": "run_command",
+                      "value": "[dialogengine:player] {player_3_sell_action}"
+                    }
+                  }
+                ],
+                "w": "grow",
+                "h": "fit",
+                "gap": 4,
+                "pad": 0,
+                "align": "start",
+                "cross": "center"
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 4,
+            "pad": 6,
+            "align": "start",
+            "cross": "center",
+            "surface": "well"
+          },
+          {
+            "column": [
+              {
+                "row": [
+                  {
+                    "icon": "{player_4_icon}",
+                    "size": 24
+                  },
+                  {
+                    "column": [
+                      {
+                        "text": "{player_4_name}",
+                        "style": "heading",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "grow"
+                      },
+                      {
+                        "text": "{player_4_detail}",
+                        "style": "muted",
+                        "align": "left",
+                        "scale": 1,
+                        "w": "grow"
+                      }
+                    ],
+                    "w": "grow",
+                    "h": "fit",
+                    "gap": 2,
+                    "pad": 0,
+                    "align": "start",
+                    "cross": "start"
+                  }
+                ],
+                "w": "grow",
+                "h": "fit",
+                "gap": 6,
+                "pad": 0,
+                "align": "center",
+                "cross": "center"
+              },
+              {
+                "row": [
+                  {
+                    "button": "{player_4_buy_button}",
+                    "look": "light",
+                    "w": "fit",
+                    "icon": "item:emerald",
+                    "onClick": {
+                      "action": "run_command",
+                      "value": "[dialogengine:player] {player_4_buy_action}"
+                    }
+                  },
+                  {
+                    "button": "{player_4_sell_button}",
+                    "look": "light",
+                    "w": "fit",
+                    "icon": "item:gold_ingot",
+                    "onClick": {
+                      "action": "run_command",
+                      "value": "[dialogengine:player] {player_4_sell_action}"
+                    }
+                  }
+                ],
+                "w": "grow",
+                "h": "fit",
+                "gap": 4,
+                "pad": 0,
+                "align": "start",
+                "cross": "center"
+              }
+            ],
+            "w": "grow",
+            "h": "fit",
+            "gap": 4,
+            "pad": 6,
+            "align": "start",
+            "cross": "center",
+            "surface": "well"
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 6,
+        "pad": 0,
+        "align": "center",
+        "cross": "center",
+        "columns": 2
+      },
+      {
+        "divider": true
+      },
+      {
+        "row": [
+          {
+            "button": "{player_prev}",
+            "icon": "ui:arrow-left",
+            "look": "light",
+            "w": "fit",
+            "tooltip": "Página anterior",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] {player_prev_action}"
+            }
+          },
+          {
+            "space": "grow"
+          },
+          {
+            "button": "{player_back_footer}",
+            "look": "light",
+            "w": "fit",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] {player_back_action}"
+            }
+          },
+          {
+            "button": "{player_close}",
+            "look": "light",
+            "w": "fit",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] close"
+            },
+            "tooltip": "Fechar esta tela"
+          },
+          {
+            "space": "grow"
+          },
+          {
+            "button": "{player_next}",
+            "icon": "ui:arrow-right",
+            "look": "light",
+            "w": "fit",
+            "tooltip": "Próxima página",
+            "onClick": {
+              "action": "run_command",
+              "value": "[dialogengine:player] {player_next_action}"
+            }
+          }
+        ],
+        "w": "grow",
+        "h": "fit",
+        "gap": 4,
+        "pad": 0,
+        "align": "start",
+        "cross": "center"
+      }
+    ],
+    "w": "grow",
+    "h": "fit",
+    "gap": 6,
+    "pad": 4,
+    "align": "start",
+    "cross": "start",
+    "surface": "sheet",
+    "theme": "slate",
+    "name": "{player_title}"
+  }
+}

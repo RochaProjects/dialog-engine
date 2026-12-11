@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'ai.resourcepack'
-version = '0.9.1'
+version = '1.1.0'
 
 java {
     toolchain {
@@ -20,9 +20,7 @@ tasks.withType(JavaCompile).configureEach {
 
 repositories {
     mavenCentral()
-    // spigot-api: the one API both servers have. Paper keeps Spigot's API, so
-    // compiling against it is what makes one jar run on both.
-    maven { url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
     // PlaceholderAPI, for the %dialogengine_...% expansion. Its own repository.
     maven { url = 'https://repo.extendedclip.com/releases/' }
     // ai.resourcepack:common, our own shared plugin library. Exclusive: the
@@ -41,29 +39,25 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'org.spigotmc:spigot-api:1.21.8-R0.1-SNAPSHOT'
+    compileOnly 'io.papermc.paper:paper-api:1.21.10-R0.1-SNAPSHOT'
+    // The Aura menu integration is optional at runtime but compiles against the
+    // AuraEssentials API. Build AuraEssentials first, or pass -PauraEssentialsJar=/path/to.jar.
+    def auraEssentialsJar = providers.gradleProperty('auraEssentialsJar')
+            .orElse('../auraessentials_plugin/target/auraessentials-1.0.6.jar')
+            .get()
+    compileOnly files(auraEssentialsJar)
     // PlaceholderAPI: compileOnly, and only PapiExpansion names it, so a
     // server without it loads this plugin as before.
     compileOnly 'me.clip:placeholderapi:2.11.6'
 
-    // MiniMessage and Adventure, shaded and relocated: Spigot has neither, and
-    // Paper's own copy is left alone (ours never meets it). Gson is the
-    // server's on both, so it is not shaded.
-    implementation('net.kyori:adventure-api:4.24.0') { exclude group: 'org.jetbrains' }
-    implementation('net.kyori:adventure-text-minimessage:4.24.0') { exclude group: 'org.jetbrains' }
-    implementation('net.kyori:adventure-text-serializer-gson:4.24.0') {
-        exclude group: 'com.google.code.gson'
-        exclude group: 'org.jetbrains'
-    }
-    implementation('net.kyori:adventure-text-serializer-plain:4.24.0') { exclude group: 'org.jetbrains' }
-    implementation('net.kyori:adventure-text-serializer-legacy:4.24.0') { exclude group: 'org.jetbrains' }
-    // Adventure -> BungeeCord chat, which is what player.spigot().sendMessage
-    // and Spigot's dialog API take. Both servers ship BungeeCord chat.
-    implementation('net.kyori:adventure-text-serializer-bungeecord:4.4.1') {
-        exclude group: 'com.google.code.gson'
-        exclude group: 'net.md-5'
-        exclude group: 'org.jetbrains'
-    }
+    // Aura dialogs use Paper's native Dialog API, so use Paper's Adventure
+    // classes rather than bundling relocated copies that are type-incompatible.
+    compileOnly 'net.kyori:adventure-api:4.24.0'
+    compileOnly 'net.kyori:adventure-text-minimessage:4.24.0'
+    compileOnly 'net.kyori:adventure-text-serializer-gson:4.24.0'
+    compileOnly 'net.kyori:adventure-text-serializer-plain:4.24.0'
+    compileOnly 'net.kyori:adventure-text-serializer-legacy:4.24.0'
+    compileOnly 'net.kyori:adventure-text-serializer-bungeecord:4.4.1'
 
     // The small library every ResourcePack AI plugin shades in (the update
     // check, for one), relocated below so it never meets another plugin's copy.
@@ -79,7 +73,7 @@ dependencies {
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.0'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    testImplementation 'org.spigotmc:spigot-api:1.21.8-R0.1-SNAPSHOT'
+    testImplementation 'io.papermc.paper:paper-api:1.21.10-R0.1-SNAPSHOT'
 }
 
 test {
@@ -87,14 +81,13 @@ test {
 }
 
 shadowJar {
+    archiveFileName.set('aura-dialog-engine-1.0.0.jar')
     archiveClassifier.set('')
     relocate 'ai.resourcepack.common', 'ai.resourcepack.dialogs.libs.common'
     relocate 'ai.resourcepack.dialogruntime', 'ai.resourcepack.dialogs.libs.dialogruntime'
-    relocate 'net.kyori', 'ai.resourcepack.dialogs.libs.kyori'
 }
 
-// The shaded jar is the plugin; the plain one would only be a second file in
-// build/libs with the same name.
+// The shaded jar is the Aura extension; the plain one is not installed by Aura.
 jar {
     enabled = false
 }
@@ -105,7 +98,8 @@ build {
 
 processResources {
     inputs.property('version', project.version)
-    filesMatching('plugin.yml') {
+    exclude 'plugin.yml'
+    filesMatching('aura-extension.properties') {
         expand(version: project.version)
     }
 }

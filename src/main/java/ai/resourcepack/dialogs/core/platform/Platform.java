@@ -13,6 +13,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.SoundCategory;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
 
 import java.lang.reflect.Method;
 import java.util.Optional;
@@ -33,8 +34,17 @@ public final class Platform {
 
     private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.builder()
             .character('§').hexColors().useUnusualXRepeatedCharacterHexFormat().build();
+    private static volatile JavaPlugin runtimePlugin;
 
     // ------------------------------------------------------------------ chat
+
+    public static void configure(JavaPlugin plugin) {
+        runtimePlugin = plugin;
+    }
+
+    public static void clear(JavaPlugin plugin) {
+        if (runtimePlugin == plugin) runtimePlugin = null;
+    }
 
     public static void send(CommandSender to, Component message) {
         if (to instanceof Player p) {
@@ -218,7 +228,9 @@ public final class Platform {
         if (!ai.resourcepack.common.scheduler.Tasks.global()) {
             // Folia: the console's commands run on the global region only. Sent
             // there, so the answer is a guess; a refusal reaches the log.
-            ai.resourcepack.common.scheduler.Tasks.global(org.bukkit.plugin.java.JavaPlugin.getProvidingPlugin(Platform.class), () -> {
+            JavaPlugin plugin = runtimePlugin;
+            if (plugin == null) return "the Dialog Engine runtime has no plugin owner to schedule /dialog";
+            ai.resourcepack.common.scheduler.Tasks.global(plugin, () -> {
                 try {
                     Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
                 } catch (RuntimeException e) {
