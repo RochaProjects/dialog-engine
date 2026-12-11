@@ -179,9 +179,8 @@ public interface DialogEngineAPI {
     /**
      * Parses MiniMessage with the engine's placeholder rules, for a plugin that
      * wants its own messages to match, and returns the game's JSON text
-     * component. On Paper, {@code GsonComponentSerializer.gson().deserialize(json)}
-     * makes it a Component; on Spigot, {@code ComponentSerializer.deserialize(json)}
-     * makes it BungeeCord chat.
+     * component. {@code GsonComponentSerializer.gson().deserialize(json)}
+     * makes it a Component.
      */
     String textJson(Player viewer, String miniMessage, Map<String, String> values);
 

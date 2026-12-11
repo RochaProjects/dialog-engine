@@ -337,11 +337,7 @@ public final class Renderer {
         return stack;
     }
 
-    /**
-     * A plugin's stack as the game writes it. On Paper that is the server's own
-     * codec, every component; on Spigot, which has no way to reach it, the id,
-     * the count and what Bukkit's meta can say.
-     */
+    /** A plugin's stack as the game's codec writes it, falling back to Bukkit's item metadata when unavailable. */
     static JsonObject stackJson(ItemStack stack) {
         JsonObject full = DialogPackets.itemJson(stack);
         if (full != null && full.has("id")) return full;

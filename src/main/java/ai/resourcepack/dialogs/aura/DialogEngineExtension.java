@@ -73,7 +73,7 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
         engine = new Engine(context.plugin(), context.dataFolder(), context::config,
                 context::reloadConfig, context.extensionVersion());
         String clickRoute = engine.listenForClicks();
-        if (clickRoute == null) throw new IllegalStateException("Dialog Engine requires Paper/Spigot 1.21.7 or newer.");
+        if (clickRoute == null) throw new IllegalStateException("Dialog Engine requires Paper 1.21.10 or newer.");
         engine.installDrawn(context.plugin(), NAMESPACE, getClass().getClassLoader(),
                 context.extensionName() + " " + context.extensionVersion());
         engine.load();
@@ -152,7 +152,7 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
 
     private void installBundledFiles() throws IOException {
         File root = context.dataFolder();
-        Files.createDirectories(root);
+        Files.createDirectories(root.toPath());
         File configFile = new File(root, "config.yml");
         boolean newConfig = !configFile.exists();
         copyIfMissing("config.yml", configFile);

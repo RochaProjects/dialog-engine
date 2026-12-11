@@ -179,8 +179,7 @@ they joined, so its values show what was true then until they join again (Paper
 only). `launcher` has G open a one-button screen that asks the server for the
 dialog, drawn fresh. A section takes `mode:` and `label:`, the name in the key's
 list. The key is read from a datapack (`world/datapacks/dialogengine_quick`), so
-a change takes a restart. A dialog with a `permission:`, a `json:` dialog, a
-drawn dialog showing the player's own items and anything on Spigot use the
+a change takes a restart. A dialog with a `permission:` or `json:` uses the
 launcher.
 
 ### Body

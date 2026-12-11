@@ -5,9 +5,10 @@ como dependência do AuraEssentials. Esse JAR contém o runtime do Dialog Engine
 e a integração Aura; não se instala outro `DialogEngine.jar` como plugin Bukkit.
 Manter `extensionDependencies.dialogengine.enabled: true`.
 
-Este plano separa conferência estática de validação executável. Nenhum build,
-teste local ou servidor foi iniciado. O workflow de CI foi preparado para
-validar o build no GitHub a cada push, pull request ou execução manual.
+Este plano separa validação de build/testes de validação em servidor. O build
+local e os testes automatizados passaram com JDK 21; ainda não foi executado
+servidor. O workflow de CI está preparado, mas precisa do secret de leitura do
+repositório privado AuraEssentials.
 
 ## Estado atual
 
@@ -36,6 +37,13 @@ validar o build no GitHub a cada push, pull request ou execução manual.
 - [x] A busca de packs para ícones de itens também inclui a pasta de dados do
   plugin hospedeiro AuraEssentials, que antes era automaticamente excluída
   quando o Dialog Engine era um plugin Bukkit separado.
+- [x] O fork compila contra a API Paper exigida pelo Aura; o adaptador de
+  diálogos exclusivo do Spigot foi removido, e os diálogos próprios continuam
+  usando o codec Paper com fallback para `/dialog`.
+- [x] `./gradlew clean build` e todos os testes passaram localmente com JDK 21,
+  usando o JAR local do AuraEssentials como dependência somente de compilação.
+- [x] O JAR resultante contém o descriptor `aura-extension.properties` e o
+  ponto de entrada Aura, sem `plugin.yml` nem `SpigotDialogs`.
 - [x] Workflow GitHub Actions compila o JAR do AuraEssentials usado na
   compilação, executa `clean build` com Java 21 e publica o JAR da extensão
   como artefato do workflow; requer o secret `AURAESSENTIALS_READ_TOKEN` com
@@ -44,7 +52,7 @@ validar o build no GitHub a cada push, pull request ou execução manual.
   validar em servidor. A primeira execução confirmou que o checkout requer
   autenticação; falhou antes de compilar.
 
-## Implementado no código, ainda sem validação de runtime
+## Implementado no código; build/testes locais aprovados, servidor pendente
 
 - O build está configurado para produzir o JAR da extensão Aura, em vez de um
   plugin Bukkit independente.
@@ -69,9 +77,7 @@ validar o build no GitHub a cada push, pull request ou execução manual.
 - O atualizador do Aura aceita os dois nomes de classe principal durante a
   transição; URL, SHA-256 e versão do manifesto ainda precisam apontar para o
   artefato consolidado depois da publicação autorizada.
-- O check de manifesto foi adicionado, mas permanece sem execução.
-- Não executei build ou teste local; a primeira validação de build fica para o
-  workflow do GitHub após o push.
+- O teste de manifesto e a suíte automatizada passaram no build local.
 
 ## Escopo funcional a preservar
 
@@ -157,10 +163,10 @@ validar o build no GitHub a cada push, pull request ou execução manual.
 ### 6. Validar antes de publicar
 
 - [x] Adicionado teste estático sem servidor que verifica os caminhos listados
-  no manifesto de recursos desenhados; o teste não foi executado.
+  no manifesto de recursos desenhados; executado com sucesso no build local.
 - [ ] Adicionar/validar cobertura sem servidor para as rotas de comando.
-- [ ] Executar testes/build do Dialog Engine e validar o carregamento em
-  servidor Paper compatível.
+- [x] Executar `clean build` e testes automatizados do Dialog Engine com JDK 21.
+- [ ] Validar o carregamento em servidor Paper compatível.
 - [ ] Testar Java com e sem AuraClient; Bedrock com proxy Geyser e, se
   disponível, Geyser/Floodgate local.
 - [ ] Testar `/gui mundos`, entrada por NPC, telas administrativas e packs.

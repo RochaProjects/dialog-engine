@@ -20,13 +20,10 @@ import java.util.Optional;
 import java.util.logging.Logger;
 
 /**
- * Everything that differs between Spigot and Paper, in one place. The plugin
- * compiles against spigot-api, which Paper also implements, so the rest of the
- * code is the same on both; what is left is how a dialog reaches the screen
- * and how one is taken off it.
+ * Paper-specific operations and the shared platform helpers used by the engine.
  *
- * <p>Text is Adventure throughout (shaded and relocated, so it is ours on both
- * servers) and leaves as BungeeCord chat, which both servers accept.
+ * <p>Text is Adventure throughout and leaves as BungeeCord chat, which Paper
+ * accepts.
  */
 public final class Platform {
 
@@ -146,41 +143,23 @@ public final class Platform {
 
     // ------------------------------------------------------------------ dialogs
 
-    /** Spigot 1.21.6+: {@code Player.showDialog(net.md_5.bungee.api.dialog.Dialog)}. Paper has no such method. */
-    private static final boolean SPIGOT_DIALOGS = hasSpigotDialogs();
-
-    private static boolean hasSpigotDialogs() {
-        try {
-            Player.class.getMethod("showDialog", Class.forName("net.md_5.bungee.api.dialog.Dialog"));
-            return true;
-        } catch (ReflectiveOperationException | LinkageError e) {
-            return false;
-        }
-    }
-
     public static String describe() {
-        if (SPIGOT_DIALOGS) return "Spigot's dialog API";
         return "the server's dialog codec";
     }
 
     /**
-     * Shows a dialog Dialog Engine drew (one {@link Renderer} wrote): through
-     * Spigot's dialog API on Spigot, the server's own codec on Paper, and the
-     * vanilla {@code /dialog show} command when neither is there.
+     * Shows a dialog Dialog Engine drew (one {@link Renderer} wrote) through
+     * Paper's dialog codec, falling back to the vanilla {@code /dialog show}
+     * command when the codec cannot be reached.
      */
     public static boolean showOwn(Player player, JsonObject dialog) {
-        if (SPIGOT_DIALOGS) {
-            SpigotDialogs.show(player, dialog);
-            return true;
-        }
         return showJson(player, dialog.toString(), null);
     }
 
     /**
-     * Shows any dialog JSON (a raw file, or one of Studio's): the server's
-     * codec where it can be reached by name (Paper), otherwise the vanilla
-     * command, which carries it inline as SNBT. Returns false, having said why
-     * in the log, when neither will take it.
+     * Shows any dialog JSON (a raw file, or one of Studio's) through Paper's
+     * codec, otherwise the vanilla command, which carries it inline as SNBT.
+     * Returns false, having said why in the log, when neither will take it.
      *
      * <p>A dialog the codec READ and refused is not tried as a command: the
      * command decodes the same SNBT with the same codec against the same
