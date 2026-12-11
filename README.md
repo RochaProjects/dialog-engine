@@ -553,6 +553,13 @@ a shared runtime library, and
 `ai.resourcepack:dialog-runtime`, the code that runs drawn dialogs, which RP
 Engine shades too.
 
+GitHub Actions builds this JAR and uploads it as a workflow artifact; it does
+not publish a release. The build checks out the private AuraEssentials
+repository, so configure a fine-grained token with read-only Contents access
+to `RochaProjects/auraessentials_plugin` as the `AURAESSENTIALS_READ_TOKEN`
+Actions secret in this repository. Pull requests from forks are skipped because
+GitHub does not expose repository secrets to them.
+
 ## Support
 
 Questions, bugs and ideas: [the ResourcePack AI Discord](https://resourcepack.ai/discord).

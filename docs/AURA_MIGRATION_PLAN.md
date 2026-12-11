@@ -38,8 +38,11 @@ validar o build no GitHub a cada push, pull request ou execução manual.
   quando o Dialog Engine era um plugin Bukkit separado.
 - [x] Workflow GitHub Actions compila o JAR do AuraEssentials usado na
   compilação, executa `clean build` com Java 21 e publica o JAR da extensão
-  como artefato do workflow.
-- [ ] Confirmar que a primeira execução do workflow passa e validar em servidor.
+  como artefato do workflow; requer o secret `AURAESSENTIALS_READ_TOKEN` com
+  leitura do repositório privado AuraEssentials.
+- [ ] Configurar o secret, confirmar que a execução do workflow passa e
+  validar em servidor. A primeira execução confirmou que o checkout requer
+  autenticação; falhou antes de compilar.
 
 ## Implementado no código, ainda sem validação de runtime
 
