@@ -39,8 +39,8 @@ new `aura.worlds.playerCountMax` key is absent.
 | Entry point | Behavior |
 |---|---|
 | `/menu` | Uses the AuraClient route when available; otherwise opens the Dialog Engine menu. |
-| `/gui mundos` | Uses the Java client menu, Bedrock Java Dialog, or Dialog Engine world selector as appropriate. |
-| NPC action `gui mundos` | Uses the same world-selector routing as `/gui mundos`. |
+| `/gui mundos` | Opens the chest/inventory selector for Java players and Paper's native Dialog UI for Bedrock players. |
+| NPC action `gui mundos` | Uses the Dialog Engine selector when the extension is loaded; otherwise falls back to the inventory menu. Bedrock uses the native Paper Dialog. |
 | `/menuadmin` | Opens the configured admin UI (local Bedrock forms or Dialog Engine) for authorized staff. |
 | `/dialogmundos`, `/dialogadmin` | Direct extension commands for the world selector and admin screen. |
 

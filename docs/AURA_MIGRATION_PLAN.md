@@ -25,6 +25,10 @@ repositório privado AuraEssentials.
   mapas administrativos e o YAML de entrada foram comparados com a extensão
   atual. Os assets desenhados comparados são idênticos; o YAML de entrada foi
   movido para o namespace `aura_dialogengine`.
+- [ ] Os 19 desenhos sem `dialogs.json` pré-compilado dependem de redraw pelo
+  Studio em runtime; apenas `worlds_dynamic` tem saída compilada nos recursos.
+  O log do servidor mostra timeouts em alguns redraws, então a paridade visual
+  completa ainda depende de esses desenhos serem gerados com sucesso.
 - [x] Arquivos `icons/` e o ZIP de distribuição da extensão antiga foram
   procurados no código: não são carregados pelo runtime; os arquivos efetivos
   de desenho são os listados nos manifestos `drawn/*/files.txt`.
@@ -44,6 +48,19 @@ repositório privado AuraEssentials.
   usando o JAR local do AuraEssentials como dependência somente de compilação.
 - [x] O JAR resultante contém o descriptor `aura-extension.properties` e o
   ponto de entrada Aura, sem `plugin.yml` nem `SpigotDialogs`.
+- [x] `/gui mundos` abre o inventário para Java; a ação de NPC `gui mundos`
+  prioriza o Dialog Engine desenhado quando a extensão está carregada e usa o
+  inventário como fallback. Bedrock usa o Dialog nativo do Paper em ambas.
+- [x] O artefato antigo no GitLab era a integração legada `1.0.8`
+  (`main=com.rogih.extensions.dialogengine.DialogEngineExtension`), que procura
+  um plugin Bukkit separado `DialogEngine`.
+- [x] O JAR consolidado `1.0.0` foi publicado e verificado no GitLab
+  (commit `1715e111012c`, SHA-256
+  `8db735967df82f287fd23c67a3a22edaa603d8d7115c0994f8c39c02385ecd7f`).
+- [x] O log do servidor confirmou que o runtime incorporado habilitou, registrou
+  21 diálogos, publicou o pack e o cliente carregou o pack do DialogEngine.
+  Alguns redraws pelo Studio sofreram timeout; o teste dos comandos de mundos
+  e da abertura de todos os desenhos continua pendente.
 - [x] Workflow GitHub Actions compila o JAR do AuraEssentials usado na
   compilação, executa `clean build` com Java 21 e publica o JAR da extensão
   como artefato do workflow; requer o secret `AURAESSENTIALS_READ_TOKEN` com
@@ -126,7 +143,9 @@ repositório privado AuraEssentials.
 ### 3. Migrar mundos, NPCs e Bedrock
 
 - [x] Portar o seletor dinâmico de mundos, páginas e regras de bloqueio.
-- [x] Conectar `/gui mundos` e as ações `gui mundos` dos NPCs ao seletor.
+- [x] Conectar `/gui mundos` ao inventário Java e as ações `gui mundos` dos
+  NPCs ao Dialog Engine desenhado, com fallback para inventário se a extensão
+  não estiver carregada.
 - [x] Preservar a escolha entre forms locais e Java Dialog para Bedrock, sem
   exigir AuraAPIForms no proxy quando Geyser já traduz o diálogo.
 - [ ] Validar em servidor cliques e teleportes em mundos carregados/não carregados,
@@ -148,8 +167,9 @@ repositório privado AuraEssentials.
 
 - [x] Manter o ID `dialogengine` e a dependência automática ligada no
   AuraEssentials.
-- [ ] Atualizar URL e SHA-256 após gerar e publicar o artefato consolidado;
-  os valores atuais ainda apontam para o JAR antigo.
+- [x] Atualizar URL e SHA-256 do manifesto remoto e local para o artefato
+  consolidado `1.0.0`; o script também permite republicar conteúdo diferente
+  com a mesma versão quando `--replace-same-version` é passado.
 - [x] Atualizados os validadores de download e atualização do Aura para aceitar
   o novo `main` do fork e, durante a transição, o `main` legado.
 - [x] Descriptor do fork estático e compatível com `ExtensionManager`; a
@@ -169,7 +189,8 @@ repositório privado AuraEssentials.
 - [ ] Validar o carregamento em servidor Paper compatível.
 - [ ] Testar Java com e sem AuraClient; Bedrock com proxy Geyser e, se
   disponível, Geyser/Floodgate local.
-- [ ] Testar `/gui mundos`, entrada por NPC, telas administrativas e packs.
+- [ ] Testar `/gui mundos` em Java e Bedrock, entrada por NPC, telas
+  administrativas e packs.
 - [ ] Confirmar que o runtime e os diálogos próprios do Dialog Engine continuam
   funcionais quando carregados como extensão Aura.
 - [ ] Confirmar os direitos/licença da integração Aura incorporada antes de

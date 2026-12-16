@@ -4,7 +4,6 @@ import com.rogih.kingdoms.extensions.api.AuraCommandContext;
 import com.rogih.kingdoms.extensions.api.AuraExtensionCommand;
 import com.rogih.kingdoms.extensions.api.AuraExtensionContext;
 import com.rogih.kingdoms.managers.GuiMenuManager;
-import com.rogih.kingdoms.managers.JavaModBridgeManager;
 import org.bukkit.entity.Player;
 
 import java.util.List;
@@ -33,7 +32,9 @@ final class AuraDialogCommand implements AuraExtensionCommand {
     @Override
     public String description(AuraExtensionContext context) {
         return switch (action) {
-            case "worlds" -> "Abre o seletor de dimensões pelo Dialog Engine integrado.";
+            case "worlds" -> parent.equals("gui")
+                    ? "Abre o seletor de dimensões (inventário Java, diálogo nativo Bedrock)."
+                    : "Abre o seletor de dimensões pelo Dialog Engine integrado.";
             case "admin" -> "Abre o painel administrativo do Dialog Engine integrado.";
             default -> "Abre o menu Aura pelo Dialog Engine integrado.";
         };
@@ -55,13 +56,11 @@ final class AuraDialogCommand implements AuraExtensionCommand {
                 }
             }
             case "worlds" -> {
-                boolean mod = aura.getJavaModBridgeManager() != null
-                        && aura.getJavaModBridgeManager().isModClient(player);
                 if (bedrock) {
                     if (!integration.openBedrockWorldsMenu(player)) {
                         player.sendMessage(integration.unavailableMessage());
                     }
-                } else if (mod) {
+                } else if (parent.equals("gui")) {
                     GuiMenuManager menus = aura.getGuiMenuManager();
                     if (menus == null || !menus.openMenu(player, "mundos")) {
                         player.sendMessage(aura.tr("general.command_unavailable"));

@@ -8,6 +8,7 @@ import com.rogih.kingdoms.managers.JavaResourcePackManager;
 import com.rogih.kingdoms.managers.BedrockFormsManager;
 import com.rogih.kingdoms.managers.GuiMenuManager;
 import com.rogih.kingdoms.managers.WorldManager;
+import com.rogih.kingdoms.managers.WorldProfileManager;
 import io.papermc.paper.dialog.Dialog;
 import io.papermc.paper.registry.data.dialog.ActionButton;
 import io.papermc.paper.registry.data.dialog.DialogBase;
@@ -2008,9 +2009,33 @@ final class DialogEngineIntegration {
                 info -> info.name.toLowerCase(Locale.ROOT).contains("nether")));
         rows.add(standardWorld(discovered, used, "The End", "minecraft:the_end", "world_the_end", World.Environment.THE_END,
                 info -> info.name.toLowerCase(Locale.ROOT).contains("end")));
-        rows.add(standardWorld(discovered, used, "Minigames", "minecraft:minigames", "", World.Environment.NORMAL,
-                info -> info.name.toLowerCase(Locale.ROOT).matches(".*(minigame|mini_game|bedwars|bed_wars|arena).*")));
+        WorldProfileManager profiles = plugin.getWorldProfileManager();
+        WorldProfileManager.WorldProfile profile = profiles == null
+                ? null : profiles.get("bedwarsandminigames");
+        String profileEntry = profile == null ? "" : profile.entryWorld();
+        rows.add(profileWorld(manager, used, "Minigames", "minecraft:minigames", profileEntry));
         return rows;
+    }
+
+    private WorldInfo profileWorld(WorldManager manager, Set<String> used, String label,
+                                   String dimensionKey, String worldName) {
+        if (worldName == null || worldName.isBlank()) {
+            return new WorldInfo("", label, dimensionKey, World.Environment.NORMAL, 0, false, false);
+        }
+        String normalizedName = worldName.toLowerCase(Locale.ROOT);
+        if (used.contains(normalizedName)) {
+            return new WorldInfo("", label, dimensionKey, World.Environment.NORMAL, 0, false, false);
+        }
+        World world = Bukkit.getWorld(worldName);
+        boolean exists = world != null || manager.resolveWorldFolder(worldName) != null;
+        if (!exists) {
+            return new WorldInfo("", label, dimensionKey, World.Environment.NORMAL, 0, false, false);
+        }
+        used.add(normalizedName);
+        World.Environment environment = world == null ? World.Environment.NORMAL : world.getEnvironment();
+        return new WorldInfo(world == null ? worldName : world.getName(), label,
+                dimensionKey(world, worldName, environment), environment,
+                world == null ? 0 : world.getPlayers().size(), world != null, true);
     }
 
     private WorldInfo configuredWorld(List<WorldInfo> worlds, Set<String> used, String label, String dimensionKey,
@@ -2166,7 +2191,13 @@ final class DialogEngineIntegration {
         if (player == null || !player.isOnline()) return false;
         if (worldName == null || worldName.isBlank()) return false;
         WorldManager manager = plugin.getWorldManager();
-        if (manager == null || manager.listKnownWorldNames().stream().noneMatch(n -> n.equalsIgnoreCase(worldName))) {
+        WorldProfileManager profiles = plugin.getWorldProfileManager();
+        WorldProfileManager.WorldProfile targetProfile = profiles == null
+                ? null : profiles.getForWorld(worldName);
+        boolean registeredProfileEntry = targetProfile != null
+                && worldName.equalsIgnoreCase(targetProfile.entryWorld());
+        if (manager == null || (!registeredProfileEntry
+                && manager.listKnownWorldNames().stream().noneMatch(n -> n.equalsIgnoreCase(worldName)))) {
             player.sendMessage("§cEssa dimensão não está mais disponível.");
             return false;
         }
@@ -2182,7 +2213,14 @@ final class DialogEngineIntegration {
         }
         GuiMenuManager menus = plugin.getGuiMenuManager();
         if (menus != null && worldName.equalsIgnoreCase(menus.worldTarget("survival"))) {
+            if (profiles != null && profiles.getForWorld(player.getWorld().getName()) != null
+                    && profiles.returnToPreviousLocation(player, manager)) {
+                return true;
+            }
             return menus.teleportToSurvival(player, worldName);
+        }
+        if (registeredProfileEntry && profiles != null && targetProfile != null) {
+            return profiles.enterProfile(player, targetProfile.id(), manager);
         }
         WorldManager.TeleportResult result = manager.teleportToWorld(player, worldName);
         if (result == WorldManager.TeleportResult.FOLDER_NOT_FOUND || result == WorldManager.TeleportResult.LOAD_FAILED) {
