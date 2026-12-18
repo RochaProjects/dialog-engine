@@ -418,6 +418,12 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
 
     private final class DrawnClickExtensionCommand implements ExtensionCommand {
         @Override public String name() { return "dialogclick"; }
+        // Member-recognizable click route: the lite core declares this
+        // node default true and grants it to Member, so a non-OP player
+        // can press drawn-dialog buttons. The extension must not register
+        // it here (DialogEnginePermissions only registers OP-default
+        // dialogengine.* admin nodes), or the OP default would win.
+        @Override public String permission() { return "aura.command.dialogclick"; }
         @Override public boolean playerOnly() { return true; }
         @Override public String description() { return "Processa cliques em dialogos desenhados."; }
 
