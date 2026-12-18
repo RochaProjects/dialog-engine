@@ -11,10 +11,20 @@ esta branch nao toca nela.
   pasta de dados `extensions/data/dialogengine/`, `config.yml` proprio,
   logger, idioma, registro de comando/modulo.
 - Engine completa: dialogs YAML e desenhados abrem no Java.
+- Rotas aninhadas iguais a referencia: `menu:dialog` e o menu
+  principal customizado (`aura.main-dialog`) com prioridade sobre o
+  ChestGUI do core no Java, que vira fallback (engine ausente,
+  desativada ou dialog nao abriu); `gui:mundos` e o seletor de
+  mundos customizado (`aura.worlds-dialog`) que o NPC com interacao
+  `/gui mundos` abre no Java. `/gui mundos` digitado continua
+  ChestGUI no Java.
 - Comandos standalone: `/dialog [id]`, `/dialogmundos`, `/dialogadmin`,
   `/dialogengine` (`/de`), `/dialogclick`.
 - `/dialogmundos` sem dialog configurado abre o menu `mundos` do core
   (ChestGUI no Java, form no Bedrock) via API do lite.
+- Bedrock nunca abre dialog da engine: form do core, ou dialog
+  vanilla do core quando nao ha API do Floodgate no backend (Geyser
+  no proxy traduz).
 - Baixar pela loja de extensoes: `/extencao baixar dialogengine`
   (SHA-256 + descriptor conferidos; comandos entram no proximo restart,
   regra da referencia).
@@ -33,8 +43,9 @@ Perguntas pra fechar o desenho:
 2. Pack desenhado do dialog entra como pack extra registrado pela
    extensao (precisa API de pack extra no lite) ou continua o envio
    proprio da engine no join?
-3. Comando aninhado (`/menu dialog`, `/gui mundos`) volta quando o lite
-   suportar rota aninhada de extensao, ou standalone basta?
+3. ~~Comando aninhado~~ resolvido em 2026-12-18: lite suporta rota
+   aninhada (`parentCommand()`) e as rotas `menu:dialog`/`gui:mundos`
+   estao registradas, com fallback do core.
 
 Nada disso foi fingido: onde nao ha API, o caminho do core continua
 funcionando e o dialog abre o que existe.

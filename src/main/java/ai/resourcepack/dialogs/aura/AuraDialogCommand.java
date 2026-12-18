@@ -6,23 +6,38 @@ import rocha.aura.api.extension.ExtensionCommand;
 
 import java.util.List;
 
-/** Standalone lite commands: /dialog [id], /dialogmundos, /dialogadmin. */
+/**
+ * Lite commands, reference routes: nested menu:dialog (the /menu
+ * custom menu) and gui:mundos (NPC worlds selector), plus standalone
+ * /dialog [id], /dialogmundos, /dialogadmin. A nested route returns
+ * false without messaging when the dialog did not open, so the core
+ * ChestGUI/form fallback takes over silently.
+ */
 final class AuraDialogCommand implements ExtensionCommand {
     private final DialogEngineIntegration integration;
     private final String commandName;
+    private final String parent;
     private final String action;
 
     AuraDialogCommand(DialogEngineIntegration integration, String commandName,
                       String action) {
+        this(integration, commandName, "", action);
+    }
+
+    AuraDialogCommand(DialogEngineIntegration integration, String commandName,
+                      String parent, String action) {
         this.integration = integration;
         this.commandName = commandName;
+        this.parent = parent;
         this.action = action;
     }
 
     @Override public String name() { return commandName; }
+    @Override public String parentCommand() { return parent; }
     @Override public boolean playerOnly() { return true; }
     @Override public List<String> aliases() {
-        return action.equals("worlds") ? List.of("worldsdialog")
+        return parent.isEmpty() && action.equals("worlds")
+                ? List.of("worldsdialog")
                 : action.equals("admin") ? List.of("adminui") : List.of();
     }
     @Override public String description() {
@@ -40,12 +55,20 @@ final class AuraDialogCommand implements ExtensionCommand {
             case "menu" -> {
                 boolean opened = args.length > 0
                         ? integration.openDialog(player, args[0])
-                        : integration.openPlayerMain(player);
-                if (!opened) player.sendMessage(integration.unavailableMessage());
+                        : parent.isEmpty()
+                            ? integration.openPlayerMainOrCore(player)
+                            : integration.openPlayerMain(player);
+                if (!opened && parent.isEmpty())
+                    player.sendMessage(integration.unavailableMessage());
+                return opened;
             }
             case "worlds" -> {
-                if (!integration.openWorlds(player))
+                boolean opened = parent.isEmpty()
+                    ? integration.openWorldsOrCore(player)
+                    : integration.openWorlds(player);
+                if (!opened && parent.isEmpty())
                     player.sendMessage(integration.unavailableMessage());
+                return opened;
             }
             case "admin" -> {
                 if (!isAdmin(player)) {

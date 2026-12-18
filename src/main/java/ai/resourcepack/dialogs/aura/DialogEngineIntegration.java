@@ -18,11 +18,15 @@ import java.util.Map;
  * honestly today:
  *
  * - the engine loads and opens YAML/drawn dialogs on Java;
- * - /dialog [id] opens a dialog (default: aura.main-dialog config);
- * - /dialogmundos opens the core "mundos" menu through the lite API
- *   (ChestGUI on Java, form on Bedrock), or aura.worlds-dialog when
- *   that dialog exists;
- * - /dialogadmin opens aura.admin-dialog for admins.
+ * - /menu (nested route menu:dialog) opens the custom main dialog
+ *   (aura.main-dialog) with priority over the core ChestGUI, which
+ *   stays as fallback when this returns false;
+ * - NPC "gui mundos" (nested route gui:mundos) opens the custom
+ *   worlds dialog (aura.worlds-dialog) on Java; blank config means
+ *   no custom selector and the core menu opens instead;
+ * - /dialog [id], /dialogmundos and /dialogadmin stay standalone;
+ * - Bedrock never opens a dialog here: the core form (or vanilla
+ *   dialog without Floodgate) owns Bedrock, so openDialog is false.
  *
  * Rebuilding the reference screens as dialogs needs lite API surface
  * that does not exist yet (live menu/world/admin data + extra pack
@@ -67,16 +71,26 @@ final class DialogEngineIntegration {
                 "language", context.activeLanguage()));
     }
 
+    /** Custom main dialog only; false lets the core ChestGUI open. */
     boolean openPlayerMain(Player player) {
         String id = context.config().getString("aura.main-dialog", "samples:index");
-        if (openDialog(player, id)) return true;
-        return context.openMenu(player, "menu");
+        return id != null && !id.isBlank() && openDialog(player, id);
     }
 
+    /** Custom worlds dialog only; false lets the core menu open. */
     boolean openWorlds(Player player) {
         String id = context.config().getString("aura.worlds-dialog", "");
-        if (!id.isBlank() && openDialog(player, id)) return true;
-        return context.openMenu(player, "mundos");
+        return id != null && !id.isBlank() && openDialog(player, id);
+    }
+
+    /** Standalone /dialog: custom dialog, else the core main menu. */
+    boolean openPlayerMainOrCore(Player player) {
+        return openPlayerMain(player) || context.openMenu(player, "menu");
+    }
+
+    /** Standalone /dialogmundos: custom dialog, else core worlds. */
+    boolean openWorldsOrCore(Player player) {
+        return openWorlds(player) || context.openMenu(player, "mundos");
     }
 
     boolean openAdminMenu(Player player) {

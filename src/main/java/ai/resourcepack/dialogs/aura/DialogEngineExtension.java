@@ -116,8 +116,12 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
     }
 
     private void registerCommands() {
-        // Lite API registers standalone commands only (no nested
-        // /menu dialog or /gui mundos routes yet; see docs/LITE.md).
+        // Reference routes: nested menu:dialog is the /menu custom
+        // menu (priority over the core ChestGUI fallback) and
+        // gui:mundos is the NPC worlds selector. Standalone
+        // /dialog and /dialogmundos stay for direct use.
+        context.registerCommand(new AuraDialogCommand(integration, "dialog", "menu", "menu"));
+        context.registerCommand(new AuraDialogCommand(integration, "mundos", "gui", "worlds"));
         context.registerCommand(new AuraDialogCommand(integration, "dialog", "menu"));
         context.registerCommand(new AuraDialogCommand(integration, "dialogmundos", "worlds"));
         context.registerCommand(new AuraDialogCommand(integration, "dialogadmin", "admin"));
