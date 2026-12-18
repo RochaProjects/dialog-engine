@@ -1,4 +1,4 @@
-name: Build AuraExtension
+name: Build AuraExtension (lite)
 
 on:
   push:
@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: RochaProjects/auraessentials_plugin
-          ref: 8b4ea444e691ebff8e54a589d1e3b6208e9335d7
+          ref: rewrite-lite
           path: auraessentials_plugin
           token: ${{ secrets.AURAESSENTIALS_READ_TOKEN }}
 
@@ -42,20 +42,20 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
+          cache: gradle
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build AuraEssentials compile-time API
+      - name: Build AuraEssentials lite API jar
         working-directory: auraessentials_plugin
-        run: mvn --batch-mode -DskipTests package
+        run: ./gradlew --no-daemon :api:jar
 
       - name: Build and test Dialog Engine extension
         working-directory: dialog-engine
         run: >-
           ./gradlew --no-daemon clean build
-          -PauraEssentialsJar=../auraessentials_plugin/target/auraessentials-1.0.6.jar
+          -PauraEssentialsJar=../auraessentials_plugin/api/build/libs/api-1.0.0.jar
 
       - name: Upload extension JAR
         uses: actions/upload-artifact@v4

@@ -40,10 +40,11 @@ repositories {
 
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.10-R0.1-SNAPSHOT'
-    // The Aura menu integration is optional at runtime but compiles against the
-    // AuraEssentials API. Build AuraEssentials first, or pass -PauraEssentialsJar=/path/to.jar.
+    // Lite branch: compiles against the AuraEssentials lite API module
+    // (rocha.aura.api). Build it first (./gradlew :api:jar in the lite
+    // repo) or pass -PauraEssentialsJar=/path/to/api-1.0.0.jar.
     def auraEssentialsJar = providers.gradleProperty('auraEssentialsJar')
-            .orElse('../auraessentials_plugin/target/auraessentials-1.0.6.jar')
+            .orElse('../auraessentials_plugin/api/build/libs/api-1.0.0.jar')
             .get()
     compileOnly files(auraEssentialsJar)
     // PlaceholderAPI: compileOnly, and only PapiExpansion names it, so a

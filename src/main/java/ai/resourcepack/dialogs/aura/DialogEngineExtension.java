@@ -6,10 +6,10 @@ import ai.resourcepack.dialogs.api.DialogEngine;
 import ai.resourcepack.dialogs.core.Engine;
 import ai.resourcepack.dialogs.core.command.AdminCommand;
 import ai.resourcepack.dialogs.core.drawn.DrawnPack;
-import com.rogih.kingdoms.extensions.api.AuraCommandContext;
-import com.rogih.kingdoms.extensions.api.AuraExtension;
-import com.rogih.kingdoms.extensions.api.AuraExtensionCommand;
-import com.rogih.kingdoms.extensions.api.AuraExtensionContext;
+import org.bukkit.command.CommandSender;
+import rocha.aura.api.extension.AuraExtension;
+import rocha.aura.api.extension.ExtensionCommand;
+import rocha.aura.api.extension.ExtensionContext;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -47,7 +47,7 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
             "shop.yml", "kits.yml", "warps.yml", "players.yml", "profile.yml", "report.yml",
             "settings.yml", "drawn.yml");
 
-    private AuraExtensionContext context;
+    private ExtensionContext context;
     private Engine engine;
     private DialogEngineIntegration integration;
     private AdminCommand adminCommand;
@@ -59,7 +59,7 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
     private final DialogEnginePermissions permissions = new DialogEnginePermissions();
 
     @Override
-    public void onEnable(AuraExtensionContext context) throws Exception {
+    public void onEnable(ExtensionContext context) throws Exception {
         this.context = context;
         if (Bukkit.getPluginManager().getPlugin("DialogEngine") != null) {
             context.logger().warning("A standalone DialogEngine plugin is also present. Remove it after migrating its data to avoid duplicate runtimes and resource packs.");
@@ -80,7 +80,7 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
         DialogEngine.set(engine);
         permissions.register(Bukkit.getPluginManager());
 
-        integration = new DialogEngineIntegration(context);
+        integration = new DialogEngineIntegration(context, engine);
         integration.connect();
         registerCommands();
         context.registerModule(new DialogEngineModule(integration));
@@ -116,10 +116,11 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
     }
 
     private void registerCommands() {
-        context.registerCommand(new AuraDialogCommand(integration, "dialog", "menu", "menu"));
-        context.registerCommand(new AuraDialogCommand(integration, "mundos", "gui", "worlds"));
-        context.registerCommand(new AuraDialogCommand(integration, "dialogmundos", "", "worlds"));
-        context.registerCommand(new AuraDialogCommand(integration, "dialogadmin", "", "admin"));
+        // Lite API registers standalone commands only (no nested
+        // /menu dialog or /gui mundos routes yet; see docs/LITE.md).
+        context.registerCommand(new AuraDialogCommand(integration, "dialog", "menu"));
+        context.registerCommand(new AuraDialogCommand(integration, "dialogmundos", "worlds"));
+        context.registerCommand(new AuraDialogCommand(integration, "dialogadmin", "admin"));
         context.registerCommand(new EngineAdminExtensionCommand());
         context.registerCommand(new DrawnClickExtensionCommand());
     }
@@ -315,7 +316,7 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
     }
 
     @Override
-    public void onDisable(AuraExtensionContext context) {
+    public void onDisable(ExtensionContext context) {
         HandlerList.unregisterAll(this);
         unregisterPlaceholderExpansion();
         unregisterPackHooks();
@@ -392,33 +393,33 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
         }
     }
 
-    private final class EngineAdminExtensionCommand implements AuraExtensionCommand {
+    private final class EngineAdminExtensionCommand implements ExtensionCommand {
         @Override public String name() { return "dialogengine"; }
         @Override public List<String> aliases() { return List.of("de", "dialogs"); }
-        @Override public String description(AuraExtensionContext context) { return "Administra os diálogos instalados."; }
+        @Override public String description() { return "Administra os dialogos instalados."; }
 
         @Override
-        public boolean execute(AuraCommandContext command) {
+        public boolean execute(CommandSender sender, String label, String[] args) {
             adminCommand = adminCommand == null ? new AdminCommand(engine) : adminCommand;
-            adminCommand.onCommand(command.sender(), null, command.label(), command.args().toArray(String[]::new));
+            adminCommand.onCommand(sender, null, label, args);
             return true;
         }
 
         @Override
-        public List<String> tabComplete(AuraCommandContext command) {
+        public List<String> tabComplete(CommandSender sender, String label, String[] args) {
             adminCommand = adminCommand == null ? new AdminCommand(engine) : adminCommand;
-            return adminCommand.onTabComplete(command.sender(), null, command.label(), command.args().toArray(String[]::new));
+            return adminCommand.onTabComplete(sender, null, label, args);
         }
     }
 
-    private final class DrawnClickExtensionCommand implements AuraExtensionCommand {
+    private final class DrawnClickExtensionCommand implements ExtensionCommand {
         @Override public String name() { return "dialogclick"; }
         @Override public boolean playerOnly() { return true; }
-        @Override public String description(AuraExtensionContext context) { return "Processa cliques em diálogos desenhados."; }
+        @Override public String description() { return "Processa cliques em dialogos desenhados."; }
 
         @Override
-        public boolean execute(AuraCommandContext command) {
-            if (command.player() != null) engine.drawnClick(command.player(), command.args().toArray(String[]::new));
+        public boolean execute(CommandSender sender, String label, String[] args) {
+            if (sender instanceof Player player) engine.drawnClick(player, args);
             return true;
         }
     }

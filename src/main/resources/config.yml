@@ -15,6 +15,11 @@ samples: true
 
 # AuraEssentials integration settings for this extension.
 aura:
+  # Dialog opened by /dialog with no argument and by /dialogadmin.
+  main-dialog: "samples:index"
+  admin-dialog: "samples:index"
+  # Dialog opened by /dialogmundos; empty = core "mundos" menu.
+  worlds-dialog: ""
   worlds:
     playerCountMax: 500
     # The previous extension key worlds.playerCountMax is still read as a fallback.
