@@ -43,9 +43,6 @@ import java.util.function.Supplier;
 
 public final class DialogEngineExtension implements AuraExtension, Listener {
     private static final String NAMESPACE = "aura_dialogengine";
-    private static final List<String> SAMPLE_DIALOGS = List.of("index.yml", "welcome.yml", "rules.yml",
-            "shop.yml", "kits.yml", "warps.yml", "players.yml", "profile.yml", "report.yml",
-            "settings.yml", "drawn.yml");
 
     private ExtensionContext context;
     private Engine engine;
@@ -169,21 +166,7 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
         File adminInput = new File(root, "dialogs/" + NAMESPACE + "/admin_input.yml");
         copyIfMissing("dialogs/" + NAMESPACE + "/admin_input.yml", adminInput);
 
-        if (context.config().getBoolean("samples", true)) {
-            File samples = new File(root, "dialogs/samples");
-            if (!samples.exists()) {
-                for (String name : SAMPLE_DIALOGS) {
-                    copyIfMissing("dialogs/samples/" + name, new File(samples, name));
-                }
-            }
-            File drawnSamples = new File(root, "drawn/samples");
-            if (!drawnSamples.exists()) {
-                copyDrawnSamples();
-                copyIfMissing("dialogs/samples/drawn.yml", new File(samples, "drawn.yml"));
-            } else {
-                refreshDrawnSamples(drawnSamples);
-            }
-        }
+        archiveInstalledSamples(root);
         copyBundled("AI-GUIDE.md", new File(root, "AI-GUIDE.md"));
     }
 
@@ -201,6 +184,21 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
                 config.set("shaders.notify-players", true);
             }
             config.set("config-version", 3);
+            changed = true;
+        }
+        if (version < 4) {
+            // Sample dialogs were drafts, removed by owner decision
+            // (2026-12-18): point the menus at the real drawn dialogs
+            // and drop the samples switch. A custom non-sample value
+            // the owner set is kept.
+            config.set("samples", null);
+            if ("samples:index".equals(config.getString("aura.main-dialog", "")))
+                config.set("aura.main-dialog", "aura_dialogengine:player_main");
+            if ("samples:index".equals(config.getString("aura.admin-dialog", "")))
+                config.set("aura.admin-dialog", "aura_dialogengine:admin_menu_1");
+            if (config.getString("aura.worlds-dialog", "").isBlank())
+                config.set("aura.worlds-dialog", "aura_dialogengine:worlds_dynamic");
+            config.set("config-version", 4);
             changed = true;
         }
         if (changed) context.saveConfig();
@@ -246,63 +244,23 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
         }
     }
 
-    private void copyDrawnSamples() throws IOException {
-        for (String resource : sampleDrawnFiles()) {
-            copyIfMissing(resource, new File(context.dataFolder(), resource));
-        }
-    }
-
-    private List<String> sampleDrawnFiles() throws IOException {
-        try (InputStream input = getClass().getClassLoader().getResourceAsStream("drawn/samples/files.txt")) {
-            if (input == null) throw new IOException("Bundled drawn sample manifest is missing.");
-            return new String(input.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)
-                    .lines().map(String::trim).filter(line -> !line.isEmpty())
-                    .map(line -> "drawn/samples/" + line.replace('\\', '/')).toList();
-        }
-    }
-
-    private void refreshDrawnSamples(File root) throws IOException {
-        String prefix = "drawn/samples/";
-        List<String> files = sampleDrawnFiles().stream().map(path -> path.substring(prefix.length())).toList();
-        List<String> names = files.stream().filter(path -> path.contains("/"))
-                .map(path -> path.substring(0, path.indexOf('/'))).distinct().sorted().toList();
-        for (String name : names) {
-            File directory = new File(root, name);
-            try (InputStream yaml = getClass().getClassLoader()
-                    .getResourceAsStream(prefix + name + "/dialog.yml");
-                 InputStream built = getClass().getClassLoader()
-                         .getResourceAsStream(prefix + name + "/dialogs.json")) {
-                if (yaml == null || built == null || !directory.isDirectory()) continue;
-                String bundledYaml = new String(yaml.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)
-                        .replace("\r\n", "\n");
-                java.nio.file.Path diskYaml = new File(directory, "dialog.yml").toPath();
-                if (!Files.isRegularFile(diskYaml)
-                        || !Files.readString(diskYaml, java.nio.charset.StandardCharsets.UTF_8)
-                        .replace("\r\n", "\n").equals(bundledYaml)) continue;
-                byte[] bundledDrawing = built.readAllBytes();
-                java.nio.file.Path diskDrawing = new File(directory, "dialogs.json").toPath();
-                if (Files.isRegularFile(diskDrawing)
-                        && java.util.Arrays.equals(Files.readAllBytes(diskDrawing), bundledDrawing)) continue;
-
-                deleteTree(directory.toPath().resolve("pack"));
-                for (String file : files) {
-                    if (file.startsWith(name + "/")) {
-                        copyBundled(prefix + file, new File(root, file));
-                    }
-                }
-                context.logger().info("Updated the unedited drawn sample " + name + ".");
-            } catch (IOException e) {
-                context.logger().warning("Could not update drawn sample " + name + ": " + e.getMessage());
-            }
-        }
-    }
-
-    private static void deleteTree(java.nio.file.Path path) throws IOException {
-        if (!Files.exists(path)) return;
-        try (var entries = Files.walk(path)) {
-            for (java.nio.file.Path entry : entries.sorted(java.util.Comparator.reverseOrder()).toList()) {
-                Files.delete(entry);
-            }
+    /**
+     * Samples installed by older versions are drafts (owner decision
+     * 2026-12-18): move them out of dialogs/ and drawn/ once, so the
+     * engine never loads, redraws or packs them at boot again. The
+     * files are kept under removed-samples/ in case the owner edited
+     * one and wants it back; nothing is deleted.
+     */
+    private void archiveInstalledSamples(File root) throws IOException {
+        for (String relative : List.of("dialogs/samples", "drawn/samples")) {
+            File source = new File(root, relative);
+            if (!source.isDirectory()) continue;
+            File target = new File(root, "removed-samples/" + relative);
+            if (target.exists()) continue;
+            Files.createDirectories(target.toPath().getParent());
+            Files.move(source.toPath(), target.toPath());
+            context.logger().info("Sample dialogs moved to removed-samples/"
+                    + relative + " (drafts, no longer loaded at boot).");
         }
     }
 

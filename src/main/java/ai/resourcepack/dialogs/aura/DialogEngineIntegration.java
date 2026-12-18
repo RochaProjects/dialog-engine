@@ -73,13 +73,13 @@ final class DialogEngineIntegration {
 
     /** Custom main dialog only; false lets the core ChestGUI open. */
     boolean openPlayerMain(Player player) {
-        String id = context.config().getString("aura.main-dialog", "samples:index");
+        String id = context.config().getString("aura.main-dialog", "aura_dialogengine:player_main");
         return id != null && !id.isBlank() && openDialog(player, id);
     }
 
     /** Custom worlds dialog only; false lets the core menu open. */
     boolean openWorlds(Player player) {
-        String id = context.config().getString("aura.worlds-dialog", "");
+        String id = context.config().getString("aura.worlds-dialog", "aura_dialogengine:worlds_dynamic");
         return id != null && !id.isBlank() && openDialog(player, id);
     }
 
@@ -94,7 +94,7 @@ final class DialogEngineIntegration {
     }
 
     boolean openAdminMenu(Player player) {
-        String id = context.config().getString("aura.admin-dialog", "samples:index");
+        String id = context.config().getString("aura.admin-dialog", "aura_dialogengine:admin_menu_1");
         return openDialog(player, id);
     }
 }

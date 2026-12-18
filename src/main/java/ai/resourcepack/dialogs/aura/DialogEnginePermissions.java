@@ -19,7 +19,6 @@ final class DialogEnginePermissions {
             "dialogengine.pack", "/de pack",
             "dialogengine.reload", "/de reload",
             "dialogengine.pack.notify", "Resource pack failure notifications",
-            "dialogengine.samples", "Open sample dialogs",
             "dialogengine.shaders", "Drawn-dialog shader notifications"
     );
 

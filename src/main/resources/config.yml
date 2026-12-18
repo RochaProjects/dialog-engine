@@ -1,29 +1,24 @@
 # Dialog Engine
 #
 # Dialogs live in dialogs/. Every folder in there is a namespace: a dialog
-# called "welcome" in dialogs/samples/menus.yml is samples:welcome. Files
+# called "welcome" in dialogs/server/menus.yml is server:welcome. Files
 # sitting directly in dialogs/ are in the namespace "server". Other plugins
 # keep theirs in their own folders and hand them to the engine.
 #
 # /de reload reads everything again. /de list shows what loaded.
-
-# Write the sample dialogs into dialogs/samples/ when that folder is missing
-# (so on the first start). /dialog-samples opens a menu of them; only players
-# with dialogengine.samples (ops) can open them. Set this to false and delete
-# the folder to be rid of them for good.
-samples: true
+# Sample/draft dialogs are not shipped: only the real Aura dialogs load.
 
 # AuraEssentials integration settings for this extension.
 aura:
   # Custom main menu dialog: /menu opens it with priority over the
   # core ChestGUI (fallback when empty/missing/engine off). Also
   # opened by /dialog with no argument.
-  main-dialog: "samples:index"
-  admin-dialog: "samples:index"
+  main-dialog: "aura_dialogengine:player_main"
+  admin-dialog: "aura_dialogengine:admin_menu_1"
   # Custom worlds selector dialog: an NPC with interaction
   # "gui mundos" opens it on Java. Empty = no custom selector, the
   # core "mundos" menu opens (ChestGUI Java, form Bedrock).
-  worlds-dialog: ""
+  worlds-dialog: "aura_dialogengine:worlds_dynamic"
   worlds:
     playerCountMax: 500
     # The previous extension key worlds.playerCountMax is still read as a fallback.
@@ -78,8 +73,8 @@ messages:
   # actions after it did not run.
   command-failed: "<red>That didn't work, so nothing more was done."
   link: "<gray>Open: <aqua><u>{url}</u></aqua>"
-  # A drawn dialog opened before the player has its pack (the samples' pack is
-  # only sent then), and what happens if they decline it or it fails.
+  # A drawn dialog opened before the player has its pack, and what happens
+  # if they decline it or it fails.
   pack-loading: "<gray>Loading this menu's resource pack..."
   pack-declined: "<red>This menu is drawn with a resource pack, and you declined it."
   pack-failed: "<red>This menu's resource pack could not be loaded."
@@ -96,8 +91,7 @@ edit:
   url: "https://studio.resourcepack.ai"
 
 # Drawn dialogs (made with /de edit) are drawn by a small resource pack. It is
-# only built and sent once there is one; plain YAML dialogs never need it. The
-# drawn samples alone do not send it on join: it is sent when one is opened.
+# only built and sent once there is one; plain YAML dialogs never need it.
 pack:
   # Send it to players as they join, beside any pack the server already sends.
   send: true

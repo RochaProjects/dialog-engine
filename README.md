@@ -84,28 +84,11 @@ Every node is op-only by default.
 | `dialogengine.pack` | `/de pack` |
 | `dialogengine.reload` | `/de reload` |
 | `dialogengine.pack.notify` | Being told the address players download the drawn dialogs' pack from, when it fails to load for you |
-| `dialogengine.samples` | Opening the sample dialogs |
 | `dialogengine.admin` | All of the above, in one node |
 
 A dialog's own `permission:` (who may open it with its command) and a
 button's are whatever node you write there; Dialog Engine declares none of
 them.
-
-## Samples
-
-On the first start the extension writes ten sample dialogs into
-`plugins/AuraEssentials/Extencoes/data/dialogengine/dialogs/samples/`, one file each: a welcome notice,
-server rules, a shop, kits, warps, a player list, a profile, a report form and
-a settings page, plus a menu of them all. Open the menu with
-`/dialog-samples`. Only ops (`dialogengine.samples`) can open them. Set
-`samples: false` in config.yml and they are never written.
-
-Two more are **drawn** dialogs, shown with a resource pack, in
-`plugins/AuraEssentials/Extencoes/data/dialogengine/drawn/samples/`: a punishment panel
-(`/sample-punish <player>`) and a six-page Social settings menu
-(`/sample-social`). `/de edit samples:punish` opens one in the editor. Their
-pack is sent when a player opens one, never on join, so the samples alone never
-ask anybody to download anything.
 
 ## Writing a dialog
 
@@ -122,8 +105,8 @@ mistakes.
 
 
 Every folder in `dialogs/` is a namespace, and every key in a `.yml` file in
-it is a dialog: `welcome` in `dialogs/samples/menus.yml` is
-`samples:welcome`. Files sitting directly in `dialogs/` are in the namespace
+it is a dialog: `welcome` in `dialogs/server/menus.yml` is
+`server:welcome`. Files sitting directly in `dialogs/` are in the namespace
 `server`. Text is [MiniMessage](https://docs.advntr.dev/minimessage/format.html),
 in which `❤`, `\U0001F600` and `\u{1F600}` are the character they name (a
 symbol, or a resource pack's glyph such as ``); leave such a text

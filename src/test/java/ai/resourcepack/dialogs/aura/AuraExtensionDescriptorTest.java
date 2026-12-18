@@ -29,7 +29,12 @@ class AuraExtensionDescriptorTest {
     @Test
     void drawnManifestsReferenceBundledFiles() throws IOException {
         assertManifest("aura_dialogengine");
-        assertManifest("samples");
+        // Sample/draft dialogs are not shipped (owner decision
+        // 2026-12-18): nothing under a samples namespace in the jar.
+        assertFalse(Files.exists(Path.of("src", "main", "resources",
+                "dialogs", "samples")));
+        assertFalse(Files.exists(Path.of("src", "main", "resources",
+                "drawn", "samples")));
     }
 
     private static void assertManifest(String namespace) throws IOException {
