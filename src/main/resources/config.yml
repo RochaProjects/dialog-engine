@@ -90,11 +90,15 @@ messages:
 edit:
   url: "https://studio.resourcepack.ai"
 
-# Drawn dialogs (made with /de edit) are drawn by a small resource pack. It is
-# only built and sent once there is one; plain YAML dialogs never need it.
+# Drawn dialogs (made with /de edit) are drawn by a small resource pack. In
+# the Lite extension its assets ride the main Java resource pack the core
+# sends on join (one download cycle), so send stays false and opening a
+# dialog never sends a second pack. Set true only for a dialog drawn on
+# this server whose assets are not in the main pack yet: that brings back
+# the separate pack cycle.
 pack:
   # Send it to players as they join, beside any pack the server already sends.
-  send: true
+  send: false
   # Kick players who decline it.
   required: false
   # upload: the default. The pack goes to ResourcePack AI's pack host
@@ -132,4 +136,4 @@ shaders:
 
 # Which version of this file it is, so an update can move a setting whose
 # default changed. Leave it alone.
-config-version: 3
+config-version: 5

@@ -58,3 +58,17 @@ abre cada dialog com valores reais do core via
 ExtensionContext.dialogValues/dialogAction (DialogBridge no
 Lite), PT/EN pelo idioma do jogador. UI/desenhos intactos.
 Pendente: settings admin preview_* sincronizar com config real.
+
+## Entrega 2026-12-19 (cards + pack unico)
+
+Clique respondido pelo ClickContext (open/refresh/close/stop);
+antes o subdialog abria via engine.open e retorno vazio fazia o
+redraw enterrar a tela seguinte (cards "sem logica", fechar
+redesenhava). Integracao registra as 6 tags, listener de
+admin_input (admin_apply) e de settings (modulos aplicam no
+Lite). Textura no mesmo ciclo do pack Java principal: assets
+desenhados fundidos no bundle do GitLab
+(`tools/merge_dialog_into_bundle.py`, idempotente, recusa
+colisao), `pack.send: false` por padrao + migracao config v5;
+abrir dialog nao envia segundo pack. Dialog novo desenhado no
+servidor: refundir bundle ou religar pack.send.

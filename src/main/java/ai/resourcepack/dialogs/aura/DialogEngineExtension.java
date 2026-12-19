@@ -201,6 +201,18 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
             config.set("config-version", 4);
             changed = true;
         }
+        if (version < 5) {
+            // Owner decision (2026-12-19): dialog textures ride the
+            // main Java resource pack the core sends on join (one
+            // download cycle, no second pack when a dialog opens),
+            // so the drawn pack is not sent separately. Turning
+            // pack.send back on restores the separate cycle, which
+            // a dialog drawn on this server would need until its
+            // assets are merged into the main pack.
+            config.set("pack.send", false);
+            config.set("config-version", 5);
+            changed = true;
+        }
         if (changed) context.saveConfig();
     }
 
