@@ -4,6 +4,7 @@ import ai.resourcepack.dialogs.core.Engine;
 import org.bukkit.entity.Player;
 import rocha.aura.api.extension.ExtensionContext;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -43,8 +44,40 @@ final class DialogEngineIntegration {
     }
 
     void connect() {
+        // Delivery layer: every [dialogengine:*] action the drawn
+        // dialogs reference gets a handler, and open() feeds real
+        // values from the core (DialogBridge via ExtensionContext).
+        // UI/drawings untouched.
+        engine.registerAction(context.plugin(), "dialogengine:player",
+                (click, argument) -> dispatch(click.viewer(), argument));
+        engine.registerAction(context.plugin(), "dialogengine:world",
+                (click, argument) -> dispatch(click.viewer(),
+                        "world " + argument));
+        engine.registerAction(context.plugin(), "dialogengine:page",
+                (click, argument) -> openDialog(click.viewer(),
+                        click.dialogId()));
+        engine.registerAction(context.plugin(), "dialogengine:refresh",
+                (click, argument) -> openDialog(click.viewer(),
+                        click.dialogId()));
+        engine.registerAction(context.plugin(), "dialogengine:admin_tab",
+                (click, argument) -> {
+                    if (click.viewer().hasPermission("aura.admin"))
+                        openDialog(click.viewer(),
+                                "aura_dialogengine:" + argument.trim());
+                });
+        engine.registerAction(context.plugin(), "dialogengine:admin_edit",
+                (click, argument) -> {
+                    if (click.viewer().hasPermission("aura.admin"))
+                        click.viewer().sendMessage(
+                                "§eEdite pelo painel/config: " + argument);
+                });
         context.logger().info("Dialog Engine lite integration: "
-                + engine.ids().size() + " dialogs loaded.");
+                + engine.ids().size() + " dialogs loaded, providers on.");
+    }
+
+    private void dispatch(Player player, String op) {
+        String next = context.dialogAction(player, op == null ? "" : op);
+        if (next != null && !next.isBlank()) openDialog(player, next);
     }
 
     void disconnect() {
@@ -66,9 +99,11 @@ final class DialogEngineIntegration {
     boolean openDialog(Player player, String dialogId) {
         if (player == null || dialogId == null || dialogId.isBlank()) return false;
         if (isBedrockViewer(player)) return false;
-        return engine.open(player, dialogId, Map.of(
-                "player", player.getName(),
-                "language", context.activeLanguage()));
+        Map<String, String> values = new LinkedHashMap<>(
+                context.dialogValues(player, dialogId));
+        values.put("player", player.getName());
+        values.put("language", context.activeLanguage());
+        return engine.open(player, dialogId, values);
     }
 
     /** Custom main dialog only; false lets the core ChestGUI open. */
@@ -94,6 +129,7 @@ final class DialogEngineIntegration {
     }
 
     boolean openAdminMenu(Player player) {
+        if (!player.hasPermission("aura.admin")) return false;
         String id = context.config().getString("aura.admin-dialog", "aura_dialogengine:admin_menu_1");
         return openDialog(player, id);
     }

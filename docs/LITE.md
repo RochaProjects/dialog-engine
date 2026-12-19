@@ -49,3 +49,12 @@ Perguntas pra fechar o desenho:
 
 Nada disso foi fingido: onde nao ha API, o caminho do core continua
 funcionando e o dialog abre o que existe.
+
+## Entrega 2026-12-19
+
+Providers/actions ligados: a integracao registra
+dialogengine:player/world/page/refresh/admin_tab/admin_edit e
+abre cada dialog com valores reais do core via
+ExtensionContext.dialogValues/dialogAction (DialogBridge no
+Lite), PT/EN pelo idioma do jogador. UI/desenhos intactos.
+Pendente: settings admin preview_* sincronizar com config real.
