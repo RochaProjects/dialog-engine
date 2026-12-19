@@ -1,0 +1,29 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "": 0,
+        "": 0
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_b23dc9aa/dialog_aura_dialogengine_player_homes_background.png",
+      "ascent": 7,
+      "height": 192,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_b23dc9aa/dialog_aura_dialogengine_player_homes_tile_r0c1.png",
+      "ascent": 7,
+      "height": 192,
+      "chars": [
+        ""
+      ]
+    }
+  ]
+}

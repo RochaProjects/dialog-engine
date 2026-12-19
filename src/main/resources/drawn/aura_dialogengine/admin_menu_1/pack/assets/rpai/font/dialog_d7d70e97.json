@@ -1,0 +1,209 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0,
+        "": 0
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_background.png",
+      "ascent": 7,
+      "height": 252,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_tile_r0c1.png",
+      "ascent": 7,
+      "height": 252,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_tile_r1c0.png",
+      "ascent": 7,
+      "height": 133,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_tile_r1c1.png",
+      "ascent": 7,
+      "height": 133,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.cla.tile_r0c0.png",
+      "ascent": 7,
+      "height": 252,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.cla.tile_r0c1.png",
+      "ascent": 7,
+      "height": 252,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.cla.tile_r1c0.png",
+      "ascent": 7,
+      "height": 252,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.cla.tile_r1c1.png",
+      "ascent": 7,
+      "height": 252,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.cla.tile_r2c0.png",
+      "ascent": 7,
+      "height": 252,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.cla.tile_r2c1.png",
+      "ascent": 7,
+      "height": 252,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.cla.tile_r3c0.png",
+      "ascent": 7,
+      "height": 92,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.cla.tile_r3c1.png",
+      "ascent": 7,
+      "height": 92,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.login-preview_authentication_mode.tile_r0c0.png",
+      "ascent": 7,
+      "height": 252,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.login-preview_authentication_mode.tile_r0c1.png",
+      "ascent": 7,
+      "height": 252,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.login-preview_authentication_mode.tile_r1c0.png",
+      "ascent": 7,
+      "height": 133,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.login-preview_authentication_mode.tile_r1c1.png",
+      "ascent": 7,
+      "height": 133,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.login-adm_77c04b7448a6.tile_r0c0.png",
+      "ascent": 7,
+      "height": 252,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.login-adm_77c04b7448a6.tile_r0c1.png",
+      "ascent": 7,
+      "height": 252,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.login-adm_77c04b7448a6.tile_r1c0.png",
+      "ascent": 7,
+      "height": 133,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7d70e97/dialog_aura_dialogengine_admin_menu_1_p.login-adm_77c04b7448a6.tile_r1c1.png",
+      "ascent": 7,
+      "height": 133,
+      "chars": [
+        ""
+      ]
+    }
+  ]
+}

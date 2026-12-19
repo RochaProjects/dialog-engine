@@ -385,6 +385,12 @@ public final class DrawnDialogs {
                         else if (!DrawnInstall.shipped(ns.toPath()) && DrawnFiles.inDefaultFont(dir.toPath())) stale.put(id, dir);
                         Drawn d = read(id, dir, moves.get(ns.getName() + "/" + dir.getName()));
                         if (d != null) next.put(id, d);
+                        else if (new File(dir, DrawnFiles.SOURCE).isFile())
+                            // Source without a drawing used to vanish
+                            // from the count in silence (21 -> 2).
+                            problems.add("drawn/" + ns.getName() + "/" + dir.getName()
+                                    + ": no dialogs.json drawing, so it does not load;"
+                                    + " a redraw needs Studio (resourcepack.ai) reachable");
                     } catch (Exception e) {
                         problems.add("drawn/" + ns.getName() + "/" + dir.getName() + ": " + e.getMessage());
                     }

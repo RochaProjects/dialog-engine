@@ -70,14 +70,19 @@ public final class DrawnInstall {
                 if (tab > 0) before.put(line.substring(tab + 1), line.substring(0, tab));
             }
         }
-        if (version.equals(had)) return false;
-
-        // Every file the jar lists, by dialog.
+        // Every file the jar lists, by dialog. The stamp carries a
+        // hash of that list too: same version with new content (a
+        // drawing added to the jar) must reinstall, or a fixed jar
+        // never reaches a server that already has the old one.
         String prefix = "drawn/" + namespace + "/";
         Map<String, List<String>> dialogs = new TreeMap<>();
+        String stampLine;
         try (InputStream list = resources.open(prefix + "files.txt")) {
             if (list == null) throw new IOException(ownerName + "'s jar has no " + prefix + "files.txt");
-            for (String line : new String(list.readAllBytes(), StandardCharsets.UTF_8).split("\\R")) {
+            byte[] listed = list.readAllBytes();
+            stampLine = version + " " + hash(listed);
+            if (stampLine.equals(had)) return false;
+            for (String line : new String(listed, StandardCharsets.UTF_8).split("\\R")) {
                 String name = line.trim().replace('\\', '/');
                 int slash = name.indexOf('/');
                 if (name.isEmpty() || name.contains("..") || name.startsWith("/") || name.contains(":") || slash <= 0) continue;
@@ -98,6 +103,24 @@ public final class DrawnInstall {
                 if (installed != null) after.put(d.getKey(), installed);
                 continue;
             }
+            // Never delete a drawing the jar does not replace: a
+            // dialog shipped as source only used to lose its
+            // dialogs.json/pack on update and then depended on
+            // Studio being up at boot to load at all.
+            boolean jarHasDrawing = d.getValue().stream()
+                    .anyMatch(f -> f.endsWith("/dialogs.json"));
+            Path keptDrawing = null, keptBuilt = null, keptPack = null;
+            if (!jarHasDrawing && Files.isRegularFile(dir.resolve("dialogs.json"))) {
+                Path hold = root.resolve(".keep-" + d.getKey());
+                delete(hold);
+                Files.createDirectories(hold);
+                Files.move(dir.resolve("dialogs.json"), hold.resolve("dialogs.json"));
+                if (Files.isRegularFile(dir.resolve(".built")))
+                    Files.move(dir.resolve(".built"), hold.resolve(".built"));
+                if (Files.isDirectory(dir.resolve("pack")))
+                    Files.move(dir.resolve("pack"), hold.resolve("pack"));
+                keptDrawing = hold;
+            }
             delete(dir);
             for (String file : d.getValue()) {
                 Path target = root.resolve(file).normalize();
@@ -110,6 +133,15 @@ public final class DrawnInstall {
                     Files.move(part, target, StandardCopyOption.REPLACE_EXISTING);
                 }
             }
+            if (keptDrawing != null) {
+                Files.createDirectories(dir);
+                Files.move(keptDrawing.resolve("dialogs.json"), dir.resolve("dialogs.json"));
+                if (Files.isRegularFile(keptDrawing.resolve(".built")))
+                    Files.move(keptDrawing.resolve(".built"), dir.resolve(".built"));
+                if (Files.isDirectory(keptDrawing.resolve("pack")))
+                    Files.move(keptDrawing.resolve("pack"), dir.resolve("pack"));
+                delete(keptDrawing);
+            }
             if (Files.isRegularFile(yml)) after.put(d.getKey(), hash(Files.readAllBytes(yml)));
         }
         // Dialogs an earlier version shipped and this one does not.
@@ -121,7 +153,7 @@ public final class DrawnInstall {
             if (Files.isRegularFile(yml) && !old.getValue().equals(hash(Files.readAllBytes(yml)))) continue;
             delete(dir);
         }
-        StringBuilder out = new StringBuilder(version).append('\n');
+        StringBuilder out = new StringBuilder(stampLine).append('\n');
         after.forEach((name, h) -> out.append(h).append('\t').append(name).append('\n'));
         Files.createDirectories(root);
         Files.writeString(stamp, out, StandardCharsets.UTF_8);

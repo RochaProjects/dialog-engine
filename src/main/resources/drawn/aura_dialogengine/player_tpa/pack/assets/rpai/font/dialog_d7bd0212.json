@@ -1,0 +1,29 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "": 0,
+        "": 0
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7bd0212/dialog_aura_dialogengine_player_tpa_background.png",
+      "ascent": 7,
+      "height": 221,
+      "chars": [
+        ""
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rpai:font/dialog_d7bd0212/dialog_aura_dialogengine_player_tpa_tile_r0c1.png",
+      "ascent": 7,
+      "height": 221,
+      "chars": [
+        ""
+      ]
+    }
+  ]
+}

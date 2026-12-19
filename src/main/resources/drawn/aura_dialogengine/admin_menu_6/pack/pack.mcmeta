@@ -1,0 +1,51 @@
+{
+  "pack": {
+    "pack_format": 97,
+    "min_format": 97,
+    "max_format": 97,
+    "description": "aura_dialogengine:admin_menu_6 (Minecraft 26.3)"
+  },
+  "resourcepack_ai": {
+    "exported": true
+  },
+  "overlays": {
+    "entries": [
+      {
+        "formats": {
+          "min_inclusive": 63,
+          "max_inclusive": 64
+        },
+        "min_format": 63,
+        "max_format": 64,
+        "directory": "rpai_dialog_v63"
+      },
+      {
+        "formats": {
+          "min_inclusive": 69,
+          "max_inclusive": 69
+        },
+        "min_format": 69,
+        "max_format": 69,
+        "directory": "rpai_dialog_v69"
+      },
+      {
+        "formats": {
+          "min_inclusive": 75,
+          "max_inclusive": 88
+        },
+        "min_format": 75,
+        "max_format": 88,
+        "directory": "rpai_dialog_v75"
+      },
+      {
+        "formats": {
+          "min_inclusive": 97,
+          "max_inclusive": 97
+        },
+        "min_format": 97,
+        "max_format": 97,
+        "directory": "rpai_dialog_v97"
+      }
+    ]
+  }
+}
