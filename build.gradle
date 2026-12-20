@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'ai.resourcepack'
-version = '1.0.0'
+version = '1.0.1'
 
 java {
     toolchain {
@@ -82,7 +82,7 @@ test {
 }
 
 shadowJar {
-    archiveFileName.set('aura-dialog-engine-1.0.0.jar')
+    archiveFileName.set('aura-dialog-engine-1.0.1.jar')
     archiveClassifier.set('')
     relocate 'ai.resourcepack.common', 'ai.resourcepack.dialogs.libs.common'
     relocate 'ai.resourcepack.dialogruntime', 'ai.resourcepack.dialogs.libs.dialogruntime'
