@@ -14,7 +14,6 @@ aura:
   # core ChestGUI (fallback when empty/missing/engine off). Also
   # opened by /dialog with no argument.
   main-dialog: "aura_dialogengine:player_main"
-  admin-dialog: "aura_dialogengine:admin_menu_1"
   # Custom worlds selector dialog: an NPC with interaction
   # "gui mundos" opens it on Java. Empty = no custom selector, the
   # core "mundos" menu opens (ChestGUI Java, form Bedrock).

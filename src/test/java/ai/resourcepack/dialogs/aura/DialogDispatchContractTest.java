@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Every action the 21 Aura dialogs reference must have a provider:
+ * Every action the Aura dialogs reference must have a provider:
  * a [dialogengine:*] tag the integration registers, a literal op
  * the Lite bridge dispatches, or a placeholder the bridge fills
  * with a dispatched op. A card with no dispatch shipped once
@@ -65,15 +65,16 @@ class DialogDispatchContractTest {
                 }
             }
         }
-        assertEquals(20, dialogs, "drawn dialogs");
-        // The 21st dialog is the YAML admin_input.
-        String adminInput = Files.readString(Path.of(
+        // 12 player/worlds dialogs; the drawn admin menu and the
+        // YAML admin_input were removed (owner decision
+        // 2026-12-20) and admin lands on the Lite admin menu.
+        assertEquals(12, dialogs, "drawn dialogs");
+        assertFalse(Files.exists(Path.of(
                 "src/main/resources/dialogs/aura_dialogengine/"
-                        + "admin_input.yml"));
-        assertTrue(adminInput.contains("admin_apply"),
-                "admin_input apply button");
-        assertTrue(integration.contains("admin_apply"),
-                "admin_input apply needs its listener");
+                        + "admin_input.yml")));
+        assertTrue(integration.contains(
+                "context.openMenu(player, \"admin\")"),
+                "admin pelo dialog cai no menu admin do Lite");
         for (String tag : tags)
             assertTrue(integration.contains(
                     "\"dialogengine:" + tag + "\""),
@@ -116,5 +117,30 @@ class DialogDispatchContractTest {
                 "migracao desliga o pack separado em config existente");
         assertFalse(integration().contains("sendResourcePack"));
         assertFalse(integration().contains("addResourcePack"));
+    }
+
+    @Test
+    void drawnManifestListsExactlyTheShippedFiles() throws Exception {
+        // files.txt is the install manifest: a listed file missing
+        // from the jar warns at boot (the .backup ghosts), and an
+        // unlisted file never installs. No admin, no backup.
+        Path root = Path.of(
+                "src/main/resources/drawn/aura_dialogengine");
+        java.util.List<String> listed = Files.readAllLines(
+                root.resolve("files.txt")).stream()
+                .map(String::trim).filter(s -> !s.isEmpty()).toList();
+        java.util.List<String> actual;
+        try (Stream<Path> walk = Files.walk(root)) {
+            actual = walk.filter(Files::isRegularFile)
+                    .map(p -> root.relativize(p).toString()
+                            .replace('\\', '/'))
+                    .filter(s -> !s.endsWith("files.txt"))
+                    .sorted().toList();
+        }
+        assertEquals(actual, listed.stream().sorted().toList());
+        for (String file : listed) {
+            assertFalse(file.startsWith("admin_menu_"), file);
+            assertFalse(file.contains(".backup"), file);
+        }
     }
 }

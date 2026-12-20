@@ -3,7 +3,7 @@ package ai.resourcepack.dialogs.aura;
 import org.bukkit.entity.Player;
 import rocha.aura.api.extension.ExtensionModule;
 
-/** Admin card for the extension; opening it opens the admin dialog. */
+/** Admin card for the extension; opening it opens the Lite admin menu. */
 final class DialogEngineModule implements ExtensionModule {
     private final DialogEngineIntegration integration;
 

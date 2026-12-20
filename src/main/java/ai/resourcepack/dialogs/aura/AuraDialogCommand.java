@@ -43,7 +43,7 @@ final class AuraDialogCommand implements ExtensionCommand {
     @Override public String description() {
         return switch (action) {
             case "worlds" -> "Abre o seletor de dimensoes.";
-            case "admin" -> "Abre o painel do Dialog Engine.";
+            case "admin" -> "Abre o menu admin.";
             default -> "Abre um dialogo pelo Dialog Engine.";
         };
     }

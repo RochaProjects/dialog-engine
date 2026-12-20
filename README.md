@@ -527,7 +527,7 @@ cd dialog-engine
 ./gradlew build
 ```
 
-The Aura extension is `build/libs/aura-dialog-engine-1.0.1.jar`. Build the
+The Aura extension is `build/libs/aura-dialog-engine-1.0.2.jar`. Build the
 AuraEssentials JAR first, or set `-PauraEssentialsJar=/path/to/auraessentials.jar`.
 Dependencies come from Maven Central, PaperMC's repository and
 [repo.resourcepack.ai](https://repo.resourcepack.ai): `ai.resourcepack:common`,

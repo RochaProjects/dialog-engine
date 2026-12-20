@@ -51,7 +51,7 @@ class DrawnInstallTest {
                         dir.getFileName() + " .built not in files.txt");
             }
         }
-        assertEquals(20, dialogs);
+        assertEquals(12, dialogs);
     }
 
     private ClassLoader resources(Map<String, String> files) {

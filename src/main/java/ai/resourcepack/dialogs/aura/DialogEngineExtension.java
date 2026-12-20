@@ -163,10 +163,8 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
         if (newConfig) migrateLegacyConfig(new File(legacyRoot, "config.yml"));
         upgradeConfig();
 
-        File adminInput = new File(root, "dialogs/" + NAMESPACE + "/admin_input.yml");
-        copyIfMissing("dialogs/" + NAMESPACE + "/admin_input.yml", adminInput);
-
         archiveInstalledSamples(root);
+        archiveInstalledAdminDialog(root);
         copyBundled("AI-GUIDE.md", new File(root, "AI-GUIDE.md"));
     }
 
@@ -194,8 +192,6 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
             config.set("samples", null);
             if ("samples:index".equals(config.getString("aura.main-dialog", "")))
                 config.set("aura.main-dialog", "aura_dialogengine:player_main");
-            if ("samples:index".equals(config.getString("aura.admin-dialog", "")))
-                config.set("aura.admin-dialog", "aura_dialogengine:admin_menu_1");
             if (config.getString("aura.worlds-dialog", "").isBlank())
                 config.set("aura.worlds-dialog", "aura_dialogengine:worlds_dynamic");
             config.set("config-version", 4);
@@ -211,6 +207,14 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
             // assets are merged into the main pack.
             config.set("pack.send", false);
             config.set("config-version", 5);
+            changed = true;
+        }
+        if (version < 6) {
+            // Owner decision (2026-12-20): the drawn admin menu is
+            // gone from this extension; admin lands on the normal
+            // Lite admin menu, so the key that pointed at it goes.
+            config.set("aura.admin-dialog", null);
+            config.set("config-version", 6);
             changed = true;
         }
         if (changed) context.saveConfig();
@@ -273,6 +277,38 @@ public final class DialogEngineExtension implements AuraExtension, Listener {
             Files.move(source.toPath(), target.toPath());
             context.logger().info("Sample dialogs moved to removed-samples/"
                     + relative + " (drafts, no longer loaded at boot).");
+        }
+    }
+
+    /**
+     * The drawn admin menu installed by older versions (owner
+     * decision 2026-12-20): the drawn installer already deletes
+     * unmodified admin_menu_* folders this jar stopped shipping,
+     * but a hand-edited one would be kept and loaded, and the
+     * YAML admin_input was copied outside that installer. Move
+     * both out of the loaded folders once, kept under
+     * removed-admin-dialog/; nothing is deleted here.
+     */
+    private void archiveInstalledAdminDialog(File root) throws IOException {
+        for (int i = 1; i <= 8; i++) {
+            File source = new File(root,
+                    "drawn/" + NAMESPACE + "/admin_menu_" + i);
+            if (!source.isDirectory()) continue;
+            File target = new File(root,
+                    "removed-admin-dialog/admin_menu_" + i);
+            if (target.exists()) continue;
+            Files.createDirectories(target.toPath().getParent());
+            Files.move(source.toPath(), target.toPath());
+        }
+        File adminInput = new File(root,
+                "dialogs/" + NAMESPACE + "/admin_input.yml");
+        if (adminInput.isFile()) {
+            File target = new File(root,
+                    "removed-admin-dialog/admin_input.yml");
+            if (!target.exists()) {
+                Files.createDirectories(target.toPath().getParent());
+                Files.move(adminInput.toPath(), target.toPath());
+            }
         }
     }
 

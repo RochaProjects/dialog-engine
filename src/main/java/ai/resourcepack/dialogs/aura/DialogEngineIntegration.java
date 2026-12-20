@@ -1,12 +1,9 @@
 package ai.resourcepack.dialogs.aura;
 
 import ai.resourcepack.dialogs.api.ClickContext;
-import ai.resourcepack.dialogs.api.event.DialogClickEvent;
-import ai.resourcepack.dialogs.api.event.DialogSettingChangeEvent;
 import ai.resourcepack.dialogs.core.Engine;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import rocha.aura.api.extension.ExtensionContext;
 
@@ -23,7 +20,9 @@ import java.util.Map;
  * the drawn dialogs reference and dispatch for every
  * [dialogengine:*] action, with the reference screen flow (main
  * cards, shop category/product/quantity, missions, homes, warps,
- * tpa, rules, worlds, admin tabs/edit). The UI/drawings are
+ * tpa, rules, worlds). There is no admin dialog anymore (owner
+ * decision 2026-12-20): admin entry points land on the normal
+ * Lite admin menu. The UI/drawings are
  * untouched; this only wires clicks to the core.
  *
  * Clicks are answered through the ClickContext, like the
@@ -83,7 +82,6 @@ final class DialogEngineIntegration implements Listener {
             click.close();
         } else if (token.startsWith("open:")) {
             String next = token.substring("open:".length());
-            syncAdminSettings(player, next);
             click.open(next, freshValues(player, next));
         } else if (token.startsWith("refresh:")) {
             String next = token.substring("refresh:".length());
@@ -107,62 +105,6 @@ final class DialogEngineIntegration implements Listener {
         return values;
     }
 
-    /**
-     * Admin switches show the real module states, not whatever a
-     * previous session left in the per-player settings.
-     */
-    private void syncAdminSettings(Player player, String dialogId) {
-        if (dialogId == null
-                || !dialogId.contains(":admin_menu_")) return;
-        if (!player.hasPermission("aura.admin")) return;
-        context.dialogValues(player, "aura_dialogengine:admin_settings")
-                .forEach((name, value) ->
-                        engine.setSetting(player, name, value));
-    }
-
-    /**
-     * Module switches in the admin dialogs apply to the core.
-     * Other preview_* settings keep the engine's per-player value
-     * until the lite exposes their config (recorded pendency);
-     * they never close the dialog silently.
-     */
-    @EventHandler
-    public void onSettingChange(DialogSettingChangeEvent event) {
-        if (!event.getDialogId().contains(":admin_menu_")) return;
-        context.dialogAction(event.getPlayer(),
-                "admin_setting " + event.getName() + " "
-                        + event.getNewValue());
-    }
-
-    /**
-     * admin_input's apply button has no actions in its YAML (the
-     * reference handled it in a listener): route it to the core,
-     * which applies or explains, then returns to the admin tab.
-     */
-    @EventHandler
-    public void onAdminInput(DialogClickEvent event) {
-        if (!event.getDialogId().endsWith(":admin_input")) return;
-        if (!"admin_apply".equals(event.getButtonId())) return;
-        Player player = event.getPlayer();
-        Map<String, String> values = event.getValues();
-        String key = values.getOrDefault("admin_key", "");
-        String value = event.getInputs()
-                .getOrDefault("admin_value", "");
-        String token = context.dialogAction(player,
-                "admin_apply\n" + key + "\n" + value);
-        ClickContext click = event.getContext();
-        if (token != null && token.startsWith("open:")) {
-            String next = token.substring("open:".length());
-            syncAdminSettings(player, next);
-            click.open(next, freshValues(player, next));
-        } else if (token != null && token.equals("close")) {
-            click.close();
-        } else {
-            click.stop();
-        }
-        event.setCancelled(true);
-    }
-
     void disconnect() {
         org.bukkit.event.HandlerList.unregisterAll(this);
     }
@@ -183,7 +125,6 @@ final class DialogEngineIntegration implements Listener {
     boolean openDialog(Player player, String dialogId) {
         if (player == null || dialogId == null || dialogId.isBlank()) return false;
         if (isBedrockViewer(player)) return false;
-        syncAdminSettings(player, dialogId);
         return engine.open(player, dialogId,
                 freshValues(player, dialogId));
     }
@@ -210,9 +151,14 @@ final class DialogEngineIntegration implements Listener {
         return openWorlds(player) || context.openMenu(player, "mundos");
     }
 
+    /**
+     * No admin dialog in this extension anymore (owner decision
+     * 2026-12-20, the drawn admin menu was removed): /dialogadmin
+     * and the module card land on the normal Lite admin menu
+     * (ChestGUI Java, form Bedrock, AuraClient when declared).
+     */
     boolean openAdminMenu(Player player) {
         if (!player.hasPermission("aura.admin")) return false;
-        String id = context.config().getString("aura.admin-dialog", "aura_dialogengine:admin_menu_1");
-        return openDialog(player, id);
+        return context.openMenu(player, "admin");
     }
 }
